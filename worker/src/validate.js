@@ -6,6 +6,7 @@ export const PRIORITIES = ["Cut LLM bill", "Add CI eval gate", "Rescue failing a
 export const SPEND = ["Under $1k / month", "$1k to $5k / month", "$5k to $20k / month", "Over $20k / month"];
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const CONTROL = /[\u0000-\u001F\u007F]/;
 const PRIORITY_NEED = {
   "Cut LLM bill": "Cost optimization",
   "Add CI eval gate": "AI evaluation and QA",
@@ -33,11 +34,11 @@ function validateLoom(input) {
   const s = (k) => String(input?.[k] ?? "").trim();
   const email = s("email");
   if (!email) errors.email = "Please enter your work email.";
-  else if (!EMAIL.test(email) || email.length > 200) errors.email = "Please enter a valid email, like name@yourcompany.com.";
+  else if (!EMAIL.test(email) || email.length > 200 || CONTROL.test(email)) errors.email = "Please enter a valid email, like name@yourcompany.com.";
 
   const stack = s("stack");
   if (stack.length < 3) errors.stack = "Please add a URL, stack, or monthly LLM spend range.";
-  else if (stack.length > 300) errors.stack = "Please keep this under 300 characters.";
+  else if (stack.length > 300 || CONTROL.test(stack)) errors.stack = "Please keep this under 300 characters.";
 
   const priority = s("priority");
   if (!PRIORITIES.includes(priority)) errors.priority = "Please choose a top priority.";

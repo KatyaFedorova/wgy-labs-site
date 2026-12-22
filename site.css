@@ -439,3 +439,13 @@
   .ba p{margin:0 0 12px;font-weight:300;color:var(--mute);font-size:16px}
   .ba-note{margin:18px 0 0;color:var(--soft);font-weight:300;font-size:14px;max-width:68ch}
   @media (max-width:800px){.ba{grid-template-columns:1fr}.ba>div,.ba>div+div{padding:20px 0;border-left:0}.ba>div+div{border-top:1px solid var(--rule)}}
+
+  @media print{
+    .bar,.mnav,.contact,footer{display:none!important}
+    body{background:#fff;color:#111}
+    .pagehead{background:#fff;color:#111;padding:0 0 16px}
+    .pagehead .sub,.ba-note,.disclaimer,.checks-list li{color:#333}
+    section{padding:12px 0}
+    .check-group{margin-top:18px}
+    .check-group h3{font-size:18px}
+  }

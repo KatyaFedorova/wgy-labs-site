@@ -6,7 +6,7 @@
     var preview=f.querySelector('.book-preview'),turnstileBox=f.querySelector('.turnstile');
     var turnstileId=null,bookingReady=false;
     function show(id,msg){var el=f.querySelector('#'+id);if(el)el.textContent=msg||'';}
-    function showPreviewFallback(){bookingReady=false;if(preview)preview.hidden=false;btn.disabled=true;}
+    function showPreviewFallback(){bookingReady=false;if(preview)preview.hidden=false;}
     function loadTurnstile(siteKey){
       return new Promise(function(resolve,reject){
         function render(){if(!window.turnstile){reject();return;}turnstileId=window.turnstile.render(turnstileBox,{sitekey:siteKey,theme:'dark'});bookingReady=true;resolve();}
