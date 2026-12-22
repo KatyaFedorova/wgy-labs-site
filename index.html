@@ -465,6 +465,8 @@
   .field [aria-invalid=true]{border-bottom-color:var(--rose-d)!important}
   fieldset.field[aria-invalid=true] .checks input{border-color:var(--rose-d)}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .turnstile{min-height:65px}
+  .form-note{margin:0;color:var(--soft);font-weight:300;font-size:14.5px}
   .book .btn{align-self:flex-start;margin-top:8px}
   .book .btn[disabled]{opacity:.6;cursor:progress}
   @media (max-width:520px){.book .btn{align-self:stretch}}
@@ -1003,6 +1005,8 @@
         </fieldset>
         <div class="field"><label for="f-msg">What is failing, costing too much, or not ready?</label><textarea id="f-msg" name="message" rows="2" maxlength="3000" required aria-describedby="e-message"></textarea><p class="ferr" id="e-message"></p></div>
         <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" tabindex="-1" autocomplete="off"></div>
+        <div class="turnstile" id="turnstile" aria-label="Spam check"></div>
+        <p class="form-note" id="book-preview" hidden>This preview cannot send the form, because the booking service is not running here. Email hello@wgylabs.com, or use the live site.</p>
         <p class="err" id="f-err" role="alert"></p>
         <button class="btn" type="submit" id="f-submit"><span class="bl">Request a free intro call</span> <span class="ar" aria-hidden="true"></span></button>
       </form>
@@ -1026,7 +1030,7 @@
       <div><h4 class="cap">Company</h4><ul><li><a href="#about">About</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="#process">Process</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="#contact">Book a call</a></li></ul></div>
     </div>
-    <div class="legal"><span>© 2026 WGY Labs</span><span>Working with clients worldwide</span></div>
+    <div class="legal"><span>© 2026 WGY Labs</span><span>Working with clients worldwide</span><span>We use Microsoft Clarity to understand how the site is used.</span></div>
   </div>
 </footer>
 
@@ -1153,20 +1157,38 @@
       el.addEventListener(k==='need'||k==='orders'?'change':'blur',function(){touched[k]=true;check(k);});
       el.addEventListener('input',function(){if(touched[k])check(k);});
     });
+    var preview=document.getElementById('book-preview'),turnstileId=null,bookingReady=false;
+    function showPreviewFallback(){bookingReady=false;if(preview)preview.hidden=false;btn.disabled=true;}
+    function loadTurnstile(siteKey){
+      return new Promise(function(resolve,reject){
+        function render(){if(!window.turnstile){reject();return;}turnstileId=window.turnstile.render('#turnstile',{sitekey:siteKey,theme:'dark'});bookingReady=true;resolve();}
+        if(window.turnstile){render();return;}
+        var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=render;s.onerror=reject;document.head.appendChild(s);
+      });
+    }
+    fetch('/api/book').then(function(r){return r.json();}).then(function(j){
+      if(j&&j.turnstile&&j.siteKey)return loadTurnstile(j.siteKey);
+      showPreviewFallback();
+    }).catch(showPreviewFallback);
     f.addEventListener('submit',function(e){e.preventDefault();err.textContent='';
       var first=null;Object.keys(rules).forEach(function(k){touched[k]=true;if(check(k)&&!first)first=k;});
       if(first){var el=target[first];(first==='need'?el.querySelector('input'):el).focus();return;}
-      var data={name:f.elements.name.value.trim(),email:f.email.value.trim(),store:url(f.store.value),orders:f.orders.value,need:needs(),message:f.message.value.trim(),company:f.company.value};
+      if(!bookingReady){showPreviewFallback();err.textContent='This preview cannot send the form. Email hello@wgylabs.com, or use the live site.';return;}
+      var turnstileToken=window.turnstile&&turnstileId!=null?window.turnstile.getResponse(turnstileId):'';
+      if(!turnstileToken){err.textContent='Please complete the spam check.';return;}
+      var data={name:f.elements.name.value.trim(),email:f.email.value.trim(),store:url(f.store.value),orders:f.orders.value,need:needs(),message:f.message.value.trim(),company:f.company.value,'cf-turnstile-response':turnstileToken};
       btn.disabled=true;bl.textContent='Sending…';
       fetch('/api/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)})
         .then(function(r){return r.json().catch(function(){return{ok:false};}).then(function(j){return{status:r.status,j:j};});})
         .then(function(res){
           if(res.j.ok){f.hidden=true;done.hidden=false;done.focus();return;}
+          if(res.status===429){err.textContent='Please wait a few minutes and try again, or email hello@wgylabs.com.';return;}
+          if(res.j.error==='turnstile_failed'){err.textContent='The spam check expired. Please try again.';if(window.turnstile&&turnstileId!=null)window.turnstile.reset(turnstileId);return;}
           if(res.j.errors){var k1=null;Object.keys(res.j.errors).forEach(function(k){if(target[k]){show(k,res.j.errors[k]);if(!k1)k1=k;}});if(k1){var el=target[k1];(k1==='need'?el.querySelector('input'):el).focus();}}
           else throw new Error('send');
         })
         .catch(function(){err.textContent='Sorry, your request didn’t go through. Please try again, or email hello@wgylabs.com.';})
-        .then(function(){btn.disabled=false;bl.textContent='Request a free intro call';});
+        .then(function(){if(bookingReady)btn.disabled=false;bl.textContent='Request a free intro call';});
     });
     function applyLoom(){
       var loom=f.querySelector('input[name=need][value="Free Loom teardown"]');
