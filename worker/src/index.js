@@ -120,37 +120,28 @@ export default {
     const { errors, clean } = validate(data);
     if (Object.keys(errors).length) return json(422, { ok: false, errors });
 
-    const teardown = clean.intent === "teardown";
-    const text = teardown
-      ? [
-          "New 5-minute Loom teardown request from wgylabs.com",
-          "",
-          `Email: ${clean.email}`,
-          `URL / stack / spend: ${clean.store}`,
-          `Top priority: ${clean.priority}`,
-          "",
-          `Sent: ${new Date().toISOString()}`,
-        ].join("\n")
-      : [
-          "New intro call request from wgylabs.com",
-          "",
-          `Name: ${clean.name}`,
-          `Email: ${clean.email}`,
-          `Website: ${clean.store}`,
-          `Revenue per month: ${clean.orders}`,
-          `Needs: ${clean.need.join(", ")}`,
-          "",
-          "What they told us:",
-          clean.message,
-          "",
-          `Sent: ${new Date().toISOString()}`,
-        ].join("\n");
+    const text = [
+      clean.form === "loom" ? "New 5-minute Loom teardown request from wgylabs.com" : "New intro call request from wgylabs.com",
+      "",
+      `Name: ${clean.name}`,
+      `Email: ${clean.email}`,
+      `Website or stack: ${clean.store}`,
+      `Revenue or spend: ${clean.orders}`,
+      `Needs: ${clean.need.join(", ")}`,
+      clean.priority ? `Priority: ${clean.priority}` : "",
+      clean.stack ? `Stack or spend: ${clean.stack}` : "",
+      "",
+      "What they told us:",
+      clean.message,
+      "",
+      `Sent: ${new Date().toISOString()}`,
+    ].filter((line, i, arr) => line !== "" || arr[i - 1] !== "").join("\n");
 
     const raw = buildMime({
       from: env.FROM,
       to: env.TO,
       replyTo: clean.email,
-      subject: teardown ? `Loom teardown request: ${clean.priority}` : `Intro call request: ${clean.name}`,
+      subject: `${clean.form === "loom" ? "Loom teardown" : "Intro call request"}: ${clean.email}`,
       text,
     });
 
