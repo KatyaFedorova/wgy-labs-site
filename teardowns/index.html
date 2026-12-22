@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roast an AI — Public LLM Teardowns, Evals & Benchmarks | WGY Labs</title>
+<meta name="description" content="Public AI teardowns from WGY Labs: a 20-prompt rubric, failure modes, eval gaps and cost math, plus a private 5-minute Loom teardown.">
+<link rel="canonical" href="https://wgylabs.com/teardowns">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wgylabs.com/teardowns">
+<meta property="og:title" content="Roast an AI — Public LLM Teardowns, Evals & Benchmarks | WGY Labs">
+<meta property="og:description" content="Public AI teardowns from WGY Labs: a 20-prompt rubric, failure modes, eval gaps and cost math, plus a private 5-minute Loom teardown.">
+<meta property="og:image" content="https://wgylabs.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roast an AI — Public LLM Teardowns, Evals & Benchmarks | WGY Labs">
+<meta name="twitter:description" content="Public AI teardowns from WGY Labs: a 20-prompt rubric, failure modes, eval gaps and cost math, plus a private 5-minute Loom teardown.">
+<meta name="twitter:image" content="https://wgylabs.com/og-image.png">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230A0A0B%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27500%27 font-size=%2732%27 fill=%27%23F4F4F5%27%3Ew%3C/text%3E%3Cpath d=%27M18 49Q32 55 46 49%27 fill=%27none%27 stroke=%27%23F4F4F5%27 stroke-opacity=%27.6%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Public AI teardowns", "url": "https://wgylabs.com/teardowns"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these public client results?", "acceptedAnswer": {"@type": "Answer", "text": "No. We do not publish a company’s teardown unless they agree. This hub shows the rubric and the private review."}}, {"@type": "Question", "name": "What is the 20-prompt rubric?", "acceptedAnswer": {"@type": "Answer", "text": "Twenty checks across prompt quality, evals, observability, cost and readiness. A private Loom uses the same list on your flow."}}]}]}</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zqv5rsxujx");
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header class="bar" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
+    <nav class="main" aria-label="Main">
+      <details class="dd">
+        <summary>Services</summary>
+        <div class="dd-menu">
+          <a href="/services"><b>All services</b><span>Rescue, evaluation, readiness and cost</span></a>
+          <a href="/ai-agent-rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+          <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+          <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+          <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+        </div>
+      </details>
+      <a href="/teardowns">Teardowns</a>
+      <a href="/checklist">Checklist</a>
+      <a href="/case-studies">Case studies</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn" href="#contact"><span class="bl">Free teardown</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+    <div class="wrap">
+      <p class="cap">Services</p>
+      <a href="/ai-agent-rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+      <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+      <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+      <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+      <div class="mnav-links">
+        <a href="/teardowns">Teardowns</a>
+        <a href="/checklist">Checklist</a>
+        <a href="/case-studies">Case studies</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="pagehead wide">
+    <div class="wrap">
+      <p class="cap">Teardowns</p>
+      <h1>Public AI Teardowns: <span>Real Prompts, Failure Modes &amp; Cost Math.</span></h1>
+      <p class="sub">A public rubric for roasting an AI workflow. Private Looms stay private unless you ask us to publish one.</p>
+      <div class="ctas"><a class="btn" href="#contact">Request a free 5-min Loom teardown <span class="ar" aria-hidden="true"></span></a></div>
+    </div>
+  </div>
+  <section class="light-sec"><div class="wrap">
+    <p class="label cap"><span class="n">01</span><span>20-prompt rubric</span></p>
+    <h2>Twenty checks. <span>Same list on every teardown.</span></h2>
+    <ol class="checks-list"><li>Does the prompt say what good looks like?</li><li>Are real user cases in the test set?</li><li>Is there a pass/fail check before a prompt change ships?</li><li>Can you see the last 20 production answers?</li><li>Does a silent failure page a person?</li><li>Are tool calls logged with inputs and outputs?</li><li>Is there a human stop on money or legal actions?</li><li>Does the agent refuse when evidence is missing?</li><li>Are retries capped?</li><li>Is the expensive model used only when needed?</li><li>Are repeated prompts cached?</li><li>Is context trimmed to what the task needs?</li><li>Is monthly spend visible by feature?</li><li>Can you roll back a bad model change?</li><li>Are audit logs kept long enough to review?</li><li>Is there a named owner for the live agent?</li><li>Are unsafe or made-up answers sampled daily?</li><li>Does a market review map to a technical control?</li><li>Can a new engineer run the eval without the original builder?</li><li>Would you notice if quality dropped this week?</li></ol>
+  </div></section>
+  <section class="light-sec"><div class="wrap">
+    <p class="label cap"><span class="n">02</span><span>Where to go next</span></p>
+    <h2>Four offers. <span>Pick the failure you already have.</span></h2>
+    <div class="cards">
+  <a href="/ai-cost-optimization"><span class="cap">Cost</span><h3>LLM cost optimization</h3><p>Cut API spend, with an eval that must still pass.</p></a>
+  <a href="/ai-evaluation-qa"><span class="cap">Eval</span><h3>AI evaluation and QA</h3><p>A golden set and a GitHub gate in 2 weeks.</p></a>
+  <a href="/ai-agent-rescue"><span class="cap">Rescue</span><h3>Agent rescue</h3><p>Fix silent production failures and add alerts.</p></a>
+  <a href="/ai-compliance-readiness"><span class="cap">Ready</span><h3>Compliance readiness</h3><p>Technical controls for EU, UK, US and GCC reviews.</p></a>
+</div>
+  </div></section>
+</main>
+<div class="contact" id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Free 5-minute <span>Loom teardown.</span></h2>
+      <p class="lede">Three fields. We look at one workflow, eval gap, cost path, or readiness hole, and send a short Loom. No call required to start.</p>
+      <p class="secondary"><a class="link" href="mailto:hello@wgylabs.com?subject=15-min%20scoping%20call">High urgency? Request a 15-min scoping call <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div>
+      <form class="book loom" novalidate>
+        <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="e-email"><p class="ferr" id="e-email"></p></div>
+        <div class="field"><label for="f-stack">URL, stack, or monthly LLM spend</label><input id="f-stack" name="stack" type="text" maxlength="300" required aria-describedby="e-stack" placeholder="yourcompany.com or $5k to $20k / month"><p class="ferr" id="e-stack"></p></div>
+        <div class="field"><label for="f-priority">Top priority</label>
+          <select id="f-priority" name="priority" required aria-describedby="e-priority">
+            <option value="">Choose one</option>
+            <option>Cut LLM bill</option>
+            <option>Add CI eval gate</option>
+            <option>Rescue failing agent</option>
+            <option>Compliance readiness</option>
+          </select><p class="ferr" id="e-priority"></p></div>
+        <div class="hp" aria-hidden="true"><label>Company</label><input name="company" tabindex="-1" autocomplete="off"></div>
+        <div class="turnstile" aria-label="Spam check"></div>
+        <p class="form-note book-preview" hidden>This preview cannot send the form, because the booking service is not running here. Email hello@wgylabs.com, or use the live site.</p>
+        <p class="err" role="alert"></p>
+        <button class="btn" type="submit" data-label="Request a free 5-min Loom teardown"><span class="bl">Request a free 5-min Loom teardown</span> <span class="ar" aria-hidden="true"></span></button>
+      </form>
+      <div class="sent" hidden tabindex="-1">
+        <p class="cap">Request received</p>
+        <h3>Thanks, we’ve got it.</h3>
+        <p>We’ll email the Loom within one business day.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
+        <p>AI evaluation, reliability, cost and technical readiness. We’ve got your back.</p>
+      </div>
+      <div><h4 class="cap">Services</h4><ul><li><a href="/ai-agent-rescue">Rescue</a></li><li><a href="/ai-evaluation-qa">Evaluation</a></li><li><a href="/ai-compliance-readiness">Readiness</a></li><li><a href="/ai-cost-optimization">Cost</a></li></ul></div>
+      <div><h4 class="cap">Company</h4><ul><li><a href="/teardowns">Teardowns</a></li><li><a href="/checklist">Checklist</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/#about">About</a></li></ul></div>
+      <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="#contact">Free teardown</a></li><li><a href="https://www.linkedin.com/in/kat-fedorova/" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/KatyaFedorova" rel="noopener noreferrer">GitHub</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 WGY Labs</span><span>Working with clients worldwide</span><span>We use Microsoft Clarity to understand how the site is used.</span></div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script src="/loom-form.js"></script>
+</body>
+</html>

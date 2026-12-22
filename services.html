@@ -77,7 +77,7 @@
   @media (max-width:1000px){nav.main{gap:24px}}
   @media (max-width:720px){nav.main{display:none}.menu-btn{display:inline-flex}}
   @media (min-width:721px){.mnav{display:none!important}}
-  @media (max-width:400px){.bar .btn .bl{display:none}.bar .btn::after{content:"Call"}}
+  @media (max-width:400px){.bar .btn .bl{display:none}.bar .btn::after{content:"Teardown"}}
 
   /* ===== buttons ===== */
   .btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:18px;height:54px;padding:0 26px 0 30px;border-radius:2px;cursor:pointer;
@@ -473,32 +473,32 @@
         <summary>Services</summary>
         <div class="dd-menu">
           <a href="/services"><b>All services</b><span>Rescue, evaluation, readiness and cost</span></a>
-          <a href="/services#rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
-          <a href="/services#eval"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
-          <a href="/services#compliance"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
-          <a href="/services#cost"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+          <a href="/ai-agent-rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+          <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+          <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+          <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
         </div>
       </details>
+      <a href="/teardowns">Teardowns</a>
+      <a href="/checklist">Checklist</a>
       <a href="/case-studies">Case studies</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/#about">About</a>
     </nav>
     <div class="bar-actions">
-      <a class="btn" href="/#contact"><span class="bl">Book a call</span></a>
+      <a class="btn" href="/#contact"><span class="bl">Free teardown</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
     <div class="wrap">
       <p class="cap">Services</p>
-      <a href="/services#rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
-      <a href="/services#eval"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
-      <a href="/services#compliance"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
-      <a href="/services#cost"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+      <a href="/ai-agent-rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+      <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+      <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+      <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
       <div class="mnav-links">
+        <a href="/teardowns">Teardowns</a>
+        <a href="/checklist">Checklist</a>
         <a href="/case-studies">Case studies</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/#about">About</a>
       </div>
     </div>
   </nav>
@@ -510,7 +510,7 @@
       <p class="cap">Services</p>
       <h1>Four offers. <span>One goal: AI you can trust.</span></h1>
       <p class="sub">Rescue failing workflows, test AI before it ships, prepare systems for auditors, and cut API spend without dropping quality.</p>
-      <div class="ctas"><a class="btn" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><a class="link" href="/?intent=loom#contact">Free 5-minute Loom teardown <span aria-hidden="true">→</span></a></div>
+      <div class="ctas"><a class="btn" href="/#contact">Free 5-minute Loom teardown <span class="ar" aria-hidden="true"></span></a><a class="link" href="mailto:hello@wgylabs.com?subject=15-min%20scoping%20call">15-min scoping call <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 
@@ -543,7 +543,7 @@
             <p>A 2-week fixed-fee Rescue and Setup Sprint, then an optional monthly monitoring retainer.</p>
           </div>
         </div>
-        <div class="offer-cta"><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Tell us what broke, or what you can no longer trust</span></div>
+        <div class="offer-cta"><a class="btn dark" href="/ai-agent-rescue">Open the rescue page <span class="ar" aria-hidden="true"></span></a><a class="link" href="/#contact">Free teardown <span aria-hidden="true">→</span></a></div>
       </article>
 
       <article class="offer-block reveal" id="eval">
@@ -567,7 +567,7 @@
             <p>A 2-week fixed-fee Eval Sprint, then an optional monthly maintenance retainer.</p>
           </div>
         </div>
-        <div class="offer-cta"><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Bring one AI feature you need to keep stable</span></div>
+        <div class="offer-cta"><a class="btn dark" href="/ai-evaluation-qa">Open the eval page <span class="ar" aria-hidden="true"></span></a><a class="link" href="/#contact">Free teardown <span aria-hidden="true">→</span></a></div>
       </article>
 
       <article class="offer-block reveal" id="compliance">
@@ -600,7 +600,7 @@
           <div><span class="cap">What this is not</span><p>We do not issue official certifications, and we do not give legal advice. We do the engineering before the auditor arrives.</p></div>
         </div>
         <p class="disclaimer">This offer is technical engineering readiness and implementation. It prepares your systems for auditors. It is not legal advice and it is not an official certification sign-off.</p>
-        <div class="offer-cta"><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Tell us which markets and reviews you are preparing for</span></div>
+        <div class="offer-cta"><a class="btn dark" href="/ai-compliance-readiness">Open the readiness page <span class="ar" aria-hidden="true"></span></a><a class="link" href="/#contact">Free teardown <span aria-hidden="true">→</span></a></div>
       </article>
 
       <article class="offer-block reveal" id="cost">
@@ -624,7 +624,7 @@
             <p>A 2-week fixed-fee Audit and Optimization Sprint, then an optional ongoing retainer. Savings depend on the current setup. The target range is 30–60% lower API spend, and we only ship a change after the quality check holds.</p>
           </div>
         </div>
-        <div class="offer-cta"><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Bring last month’s API bill and one live AI feature</span></div>
+        <div class="offer-cta"><a class="btn dark" href="/ai-cost-optimization">Open the cost page <span class="ar" aria-hidden="true"></span></a><a class="link" href="/#contact">Free teardown <span aria-hidden="true">→</span></a></div>
       </article>
     </div>
   </section>
@@ -647,7 +647,7 @@
     <div class="wrap">
       <div class="two reveal">
         <h2>Not sure which you need? <span>Send one broken workflow, or book a call.</span></h2>
-        <div><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a></div>
+        <div><a class="btn dark" href="/#contact">Free 5-minute Loom teardown <span class="ar" aria-hidden="true"></span></a></div>
       </div>
     </div>
   </section>
@@ -660,9 +660,9 @@
         <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
         <p>AI evaluation, reliability, cost and technical readiness. We’ve got your back.</p>
       </div>
-      <div><h4 class="cap">Services</h4><ul><li><a href="/services#rescue">Rescue</a></li><li><a href="/services#eval">Evaluation</a></li><li><a href="/services#compliance">Readiness</a></li><li><a href="/services#cost">Cost</a></li></ul></div>
-      <div><h4 class="cap">Company</h4><ul><li><a href="/#about">About</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/#process">Process</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
-      <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="/#contact">Book a call</a></li></ul></div>
+      <div><h4 class="cap">Services</h4><ul><li><a href="/ai-agent-rescue">Rescue</a></li><li><a href="/ai-evaluation-qa">Evaluation</a></li><li><a href="/ai-compliance-readiness">Readiness</a></li><li><a href="/ai-cost-optimization">Cost</a></li></ul></div>
+      <div><h4 class="cap">Company</h4><ul><li><a href="/teardowns">Teardowns</a></li><li><a href="/checklist">Checklist</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/#about">About</a></li></ul></div>
+      <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="/#contact">Free teardown</a></li><li><a href="https://www.linkedin.com/in/kat-fedorova/" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/KatyaFedorova" rel="noopener noreferrer">GitHub</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 WGY Labs</span><span>Working with clients worldwide</span><span>We use Microsoft Clarity to understand how the site is used.</span></div>
   </div>

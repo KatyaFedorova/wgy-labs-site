@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM API Cost Optimization with Eval Guarantees | WGY Labs</title>
+<meta name="description" content="Cut OpenAI, Anthropic or Gemini spend with model routing, caching and shorter context, and only ship a change after an eval shows output quality holds.">
+<link rel="canonical" href="https://wgylabs.com/ai-cost-optimization">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wgylabs.com/ai-cost-optimization">
+<meta property="og:title" content="LLM API Cost Optimization with Eval Guarantees | WGY Labs">
+<meta property="og:description" content="Cut OpenAI, Anthropic or Gemini spend with model routing, caching and shorter context, and only ship a change after an eval shows output quality holds.">
+<meta property="og:image" content="https://wgylabs.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM API Cost Optimization with Eval Guarantees | WGY Labs">
+<meta name="twitter:description" content="Cut OpenAI, Anthropic or Gemini spend with model routing, caching and shorter context, and only ship a change after an eval shows output quality holds.">
+<meta name="twitter:image" content="https://wgylabs.com/og-image.png">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230A0A0B%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27500%27 font-size=%2732%27 fill=%27%23F4F4F5%27%3Ew%3C/text%3E%3Cpath d=%27M18 49Q32 55 46 49%27 fill=%27none%27 stroke=%27%23F4F4F5%27 stroke-opacity=%27.6%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "LLM API cost optimization", "provider": {"@type": "Organization", "name": "WGY Labs", "url": "https://wgylabs.com"}, "url": "https://wgylabs.com/ai-cost-optimization", "description": "Cut OpenAI, Anthropic or Gemini spend with model routing, caching and shorter context, and only ship a change after an eval shows output quality holds.", "areaServed": "Worldwide"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 30–60% guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. That is the target range when routing, caching and shorter context fit the current setup. We only ship a change after the eval shows quality holds."}}, {"@type": "Question", "name": "Will cheaper models make answers worse?", "acceptedAnswer": {"@type": "Answer", "text": "Not if the eval gate does its job. A change that drops quality does not ship."}}, {"@type": "Question", "name": "What do you need from us?", "acceptedAnswer": {"@type": "Answer", "text": "Last month’s API bill, one live feature, and access to the prompts and traces."}}]}]}</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zqv5rsxujx");
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header class="bar" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
+    <nav class="main" aria-label="Main">
+      <details class="dd">
+        <summary>Services</summary>
+        <div class="dd-menu">
+          <a href="/services"><b>All services</b><span>Rescue, evaluation, readiness and cost</span></a>
+          <a href="/ai-agent-rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+          <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+          <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+          <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+        </div>
+      </details>
+      <a href="/teardowns">Teardowns</a>
+      <a href="/checklist">Checklist</a>
+      <a href="/case-studies">Case studies</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn" href="#contact"><span class="bl">Free teardown</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+    <div class="wrap">
+      <p class="cap">Services</p>
+      <a href="/ai-agent-rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+      <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+      <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+      <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+      <div class="mnav-links">
+        <a href="/teardowns">Teardowns</a>
+        <a href="/checklist">Checklist</a>
+        <a href="/case-studies">Case studies</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="pagehead wide">
+    <div class="wrap">
+      <p class="cap">LLM API cost optimization</p>
+      <h1>Cut Your OpenAI &amp; Anthropic Bill 30–60% <span>Without Breaking Output Quality.</span></h1>
+      <p class="sub">A 2-week Audit and Optimization Sprint for Seed to Series B SaaS teams. Savings depend on the current setup. The target range is 30–60%, and nothing ships until the eval still passes.</p>
+      <div class="ctas"><a class="btn" href="#contact">Request a Free 5-Min LLM Cost Teardown <span class="ar" aria-hidden="true"></span></a><a class="link" href="mailto:hello@wgylabs.com?subject=15-min%20scoping%20call">15-min scoping call <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">01</span><span>Symptoms</span></p>
+      <h2>If this is already happening, <span>the teardown is the first step.</span></h2>
+      <div class="symptoms reveal"><div><span class="cap">The bill jumped</span><p>A model change, longer context, or a retry loop quietly doubled the monthly API invoice.</p></div><div><span class="cap">Quality is a guess</span><p>Someone swapped to a cheaper model and nobody can prove the answers stayed good.</p></div><div><span class="cap">Margin is leaking</span><p>Seed to Series B teams watch OpenAI, Anthropic or Gemini spend eat gross margin.</p></div></div>
+    </div>
+  </section>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">02</span><span>Before and after</span></p>
+      <h2>What changes <span>for the person running the business.</span></h2>
+      <div class="ba reveal">
+        <div><span class="cap">Before</span><p>The OpenAI or Anthropic invoice jumps, and nobody can say which feature caused it. Someone tries a cheaper model, then support starts getting worse answers.</p></div>
+        <div><span class="cap">After</span><p>Each feature has a spend line. Easy questions go to a cheaper model. A saved check still has to pass before the change goes live, so quality does not slip in silence.</p></div>
+      </div>
+      <p class="ba-note">Example scenario, not a client result: a $12,000 monthly bill moving toward the 30–60% target range, and only if the current setup allows it.</p>
+    </div>
+  </section>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">03</span><span>Comparison</span></p>
+      <h2>Three ways to handle it. <span>Only one leaves proof.</span></h2>
+      <table class="roi reveal"><thead><tr><th>Path</th><th>What it really costs</th></tr></thead><tbody><tr><td>Hire in-house</td><td>Months to recruit, plus salary, before the first routing change ships.</td></tr><tr><td>Blind cost cut</td><td>A cheaper model goes live and support tickets rise a week later.</td></tr><tr><td>WGY Labs sprint</td><td>2 weeks: route, cache, trim context, then prove quality on a saved eval set.</td></tr></tbody></table>
+    </div>
+  </section>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">04</span><span>Deliverables</span></p>
+      <h2>What you get. <span>Exact, not vague.</span></h2>
+      <ul class="checks-list reveal"><li>Spend map by feature, model and prompt</li><li>Routing rules to the cheapest model that still passes</li><li>Prompt and semantic cache where repeats are common</li><li>Shorter context and smaller or open-weight models where they fit</li><li>Eval benchmark that must pass before any cost cut ships</li></ul>
+      
+    </div>
+  </section>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">05</span><span>Technical stack</span></p>
+      <h2>Built in your accounts. <span>On the tools you already run.</span></h2>
+      <ul class="stack-list reveal"><li>OpenAI, Anthropic, Gemini and open-weight models</li><li>Eval sets built from real user cases</li><li>Trace logs for cost and quality</li><li>GitHub checks before a routing change ships</li></ul>
+    </div>
+  </section>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">06</span><span>Questions</span></p>
+      <h2>Straight answers.</h2>
+      <div class="faq reveal"><details><summary>Is 30–60% guaranteed?</summary><p>No. That is the target range when routing, caching and shorter context fit the current setup. We only ship a change after the eval shows quality holds.</p></details><details><summary>Will cheaper models make answers worse?</summary><p>Not if the eval gate does its job. A change that drops quality does not ship.</p></details><details><summary>What do you need from us?</summary><p>Last month’s API bill, one live feature, and access to the prompts and traces.</p></details></div>
+    </div>
+  </section>
+</main>
+<div class="contact" id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Free 5-minute <span>Loom teardown.</span></h2>
+      <p class="lede">Three fields. We look at one workflow, eval gap, cost path, or readiness hole, and send a short Loom. No call required to start.</p>
+      <p class="secondary"><a class="link" href="mailto:hello@wgylabs.com?subject=15-min%20scoping%20call">High urgency? Request a 15-min scoping call <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div>
+      <form class="book loom" novalidate>
+        <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="e-email"><p class="ferr" id="e-email"></p></div>
+        <div class="field"><label for="f-stack">URL, stack, or monthly LLM spend</label><input id="f-stack" name="stack" type="text" maxlength="300" required aria-describedby="e-stack" placeholder="yourcompany.com or $5k to $20k / month"><p class="ferr" id="e-stack"></p></div>
+        <div class="field"><label for="f-priority">Top priority</label>
+          <select id="f-priority" name="priority" required aria-describedby="e-priority">
+            <option value="">Choose one</option>
+            <option selected>Cut LLM bill</option>
+            <option>Add CI eval gate</option>
+            <option>Rescue failing agent</option>
+            <option>Compliance readiness</option>
+          </select><p class="ferr" id="e-priority"></p></div>
+        <div class="hp" aria-hidden="true"><label>Company</label><input name="company" tabindex="-1" autocomplete="off"></div>
+        <div class="turnstile" aria-label="Spam check"></div>
+        <p class="form-note book-preview" hidden>This preview cannot send the form, because the booking service is not running here. Email hello@wgylabs.com, or use the live site.</p>
+        <p class="err" role="alert"></p>
+        <button class="btn" type="submit" data-label="Request a Free 5-Min LLM Cost Teardown"><span class="bl">Request a Free 5-Min LLM Cost Teardown</span> <span class="ar" aria-hidden="true"></span></button>
+      </form>
+      <div class="sent" hidden tabindex="-1">
+        <p class="cap">Request received</p>
+        <h3>Thanks, we’ve got it.</h3>
+        <p>We’ll email the Loom within one business day.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
+        <p>AI evaluation, reliability, cost and technical readiness. We’ve got your back.</p>
+      </div>
+      <div><h4 class="cap">Services</h4><ul><li><a href="/ai-agent-rescue">Rescue</a></li><li><a href="/ai-evaluation-qa">Evaluation</a></li><li><a href="/ai-compliance-readiness">Readiness</a></li><li><a href="/ai-cost-optimization">Cost</a></li></ul></div>
+      <div><h4 class="cap">Company</h4><ul><li><a href="/teardowns">Teardowns</a></li><li><a href="/checklist">Checklist</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/#about">About</a></li></ul></div>
+      <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="#contact">Free teardown</a></li><li><a href="https://www.linkedin.com/in/kat-fedorova/" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/KatyaFedorova" rel="noopener noreferrer">GitHub</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 WGY Labs</span><span>Working with clients worldwide</span><span>We use Microsoft Clarity to understand how the site is used.</span></div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script src="/loom-form.js"></script>
+</body>
+</html>

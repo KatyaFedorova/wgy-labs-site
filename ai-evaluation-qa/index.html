@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External AI Evaluation & LLM QA Sprint for B2B SaaS | WGY Labs</title>
+<meta name="description" content="A 2-week external eval sprint for B2B SaaS: golden datasets, automated grading, traces, and a GitHub pass/fail gate so prompt or model changes cannot silently break production.">
+<link rel="canonical" href="https://wgylabs.com/ai-evaluation-qa">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wgylabs.com/ai-evaluation-qa">
+<meta property="og:title" content="External AI Evaluation & LLM QA Sprint for B2B SaaS | WGY Labs">
+<meta property="og:description" content="A 2-week external eval sprint for B2B SaaS: golden datasets, automated grading, traces, and a GitHub pass/fail gate so prompt or model changes cannot silently break production.">
+<meta property="og:image" content="https://wgylabs.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="External AI Evaluation & LLM QA Sprint for B2B SaaS | WGY Labs">
+<meta name="twitter:description" content="A 2-week external eval sprint for B2B SaaS: golden datasets, automated grading, traces, and a GitHub pass/fail gate so prompt or model changes cannot silently break production.">
+<meta name="twitter:image" content="https://wgylabs.com/og-image.png">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230A0A0B%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27500%27 font-size=%2732%27 fill=%27%23F4F4F5%27%3Ew%3C/text%3E%3Cpath d=%27M18 49Q32 55 46 49%27 fill=%27none%27 stroke=%27%23F4F4F5%27 stroke-opacity=%27.6%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "External AI evaluation and QA", "provider": {"@type": "Organization", "name": "WGY Labs", "url": "https://wgylabs.com"}, "url": "https://wgylabs.com/ai-evaluation-qa", "description": "A 2-week external eval sprint for B2B SaaS: golden datasets, automated grading, traces, and a GitHub pass/fail gate so prompt or model changes cannot silently break production.", "areaServed": "Worldwide"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do we have to hire after the sprint?", "acceptedAnswer": {"@type": "Answer", "text": "No. The suite lives in your repo. An optional retainer keeps it current when prompts or models change."}}, {"@type": "Question", "name": "What is a golden dataset?", "acceptedAnswer": {"@type": "Answer", "text": "A saved set of real user cases with the answers you consider acceptable, used every time something changes."}}, {"@type": "Question", "name": "Will this block every deploy?", "acceptedAnswer": {"@type": "Answer", "text": "Only when the eval fails. Passing changes ship as usual."}}]}]}</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zqv5rsxujx");
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header class="bar" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
+    <nav class="main" aria-label="Main">
+      <details class="dd">
+        <summary>Services</summary>
+        <div class="dd-menu">
+          <a href="/services"><b>All services</b><span>Rescue, evaluation, readiness and cost</span></a>
+          <a href="/ai-agent-rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+          <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+          <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+          <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+        </div>
+      </details>
+      <a href="/teardowns">Teardowns</a>
+      <a href="/checklist">Checklist</a>
+      <a href="/case-studies">Case studies</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn" href="#contact"><span class="bl">Free teardown</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+    <div class="wrap">
+      <p class="cap">Services</p>
+      <a href="/ai-agent-rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+      <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+      <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+      <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+      <div class="mnav-links">
+        <a href="/teardowns">Teardowns</a>
+        <a href="/checklist">Checklist</a>
+        <a href="/case-studies">Case studies</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="pagehead wide">
+    <div class="wrap">
+      <p class="cap">External AI evaluation and QA</p>
+      <h1>Ship a Production LLM Eval Suite &amp; CI Regression Gate in 2 Weeks <span>— Without a $150K+ Hire.</span></h1>
+      <p class="sub">For B2B SaaS teams shipping AI features who need production-grade testing without spending 3–6 months and $150K+ a year on a full-time in-house evaluation engineer.</p>
+      <div class="ctas"><a class="btn" href="#contact">Get a Free 5-Min Eval Gap Teardown <span class="ar" aria-hidden="true"></span></a><a class="link" href="mailto:hello@wgylabs.com?subject=15-min%20scoping%20call">15-min scoping call <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">01</span><span>Symptoms</span></p>
+      <h2>If this is already happening, <span>the teardown is the first step.</span></h2>
+      <div class="symptoms reveal"><div><span class="cap">Prompt edits are a gamble</span><p>A small prompt or model change ships, and nobody knows which answers got worse.</p></div><div><span class="cap">No golden set</span><p>Testing is a few hand-picked chats, not real user cases.</p></div><div><span class="cap">Hiring is slow</span><p>A full-time eval engineer takes months and a six-figure salary.</p></div></div>
+    </div>
+  </section>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">02</span><span>Before and after</span></p>
+      <h2>What changes <span>for the person running the business.</span></h2>
+      <div class="ba reveal">
+        <div><span class="cap">Before</span><p>A developer tweaks a prompt on Friday. On Monday, customers get wrong answers, and nobody noticed over the weekend.</p></div>
+        <div><span class="cap">After</span><p>The same change runs against saved real cases first. If the answers get worse, the deploy stops, and the team sees which cases failed.</p></div>
+      </div>
+      <p class="ba-note">Example scenario, not a client result: one prompt edit that would have shipped on Friday is caught before customers see it.</p>
+    </div>
+  </section>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">03</span><span>Comparison</span></p>
+      <h2>Three ways to handle it. <span>Only one leaves proof.</span></h2>
+      <table class="roi reveal"><thead><tr><th>Path</th><th>What it really costs</th></tr></thead><tbody><tr><td>In-house hire</td><td>3–6 months and $150K+ a year before the suite exists.</td></tr><tr><td>Manual spot checks</td><td>A person reads a handful of replies and misses the regressions.</td></tr><tr><td>WGY Labs sprint</td><td>2 weeks: golden set, automated grading, traces, and a GitHub pass/fail gate.</td></tr></tbody></table>
+    </div>
+  </section>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">04</span><span>Deliverables</span></p>
+      <h2>What you get. <span>Exact, not vague.</span></h2>
+      <ul class="checks-list reveal"><li>Golden dataset from real user cases</li><li>Automated grading, including a second model that scores answers</li><li>Trace observability for what the AI did</li><li>Pass/fail CI regression gate in GitHub</li><li>A short handover so developers can run the suite themselves</li></ul>
+      
+    </div>
+  </section>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">05</span><span>Technical stack</span></p>
+      <h2>Built in your accounts. <span>On the tools you already run.</span></h2>
+      <ul class="stack-list reveal"><li>GitHub Actions or the CI you already use</li><li>LLM-as-a-judge grading with human review on edge cases</li><li>Trace logs for prompts, tools and answers</li><li>OpenAI, Anthropic, Gemini or your current model provider</li></ul>
+    </div>
+  </section>
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">06</span><span>Questions</span></p>
+      <h2>Straight answers.</h2>
+      <div class="faq reveal"><details><summary>Do we have to hire after the sprint?</summary><p>No. The suite lives in your repo. An optional retainer keeps it current when prompts or models change.</p></details><details><summary>What is a golden dataset?</summary><p>A saved set of real user cases with the answers you consider acceptable, used every time something changes.</p></details><details><summary>Will this block every deploy?</summary><p>Only when the eval fails. Passing changes ship as usual.</p></details></div>
+    </div>
+  </section>
+</main>
+<div class="contact" id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Free 5-minute <span>Loom teardown.</span></h2>
+      <p class="lede">Three fields. We look at one workflow, eval gap, cost path, or readiness hole, and send a short Loom. No call required to start.</p>
+      <p class="secondary"><a class="link" href="mailto:hello@wgylabs.com?subject=15-min%20scoping%20call">High urgency? Request a 15-min scoping call <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div>
+      <form class="book loom" novalidate>
+        <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="e-email"><p class="ferr" id="e-email"></p></div>
+        <div class="field"><label for="f-stack">URL, stack, or monthly LLM spend</label><input id="f-stack" name="stack" type="text" maxlength="300" required aria-describedby="e-stack" placeholder="yourcompany.com or $5k to $20k / month"><p class="ferr" id="e-stack"></p></div>
+        <div class="field"><label for="f-priority">Top priority</label>
+          <select id="f-priority" name="priority" required aria-describedby="e-priority">
+            <option value="">Choose one</option>
+            <option>Cut LLM bill</option>
+            <option selected>Add CI eval gate</option>
+            <option>Rescue failing agent</option>
+            <option>Compliance readiness</option>
+          </select><p class="ferr" id="e-priority"></p></div>
+        <div class="hp" aria-hidden="true"><label>Company</label><input name="company" tabindex="-1" autocomplete="off"></div>
+        <div class="turnstile" aria-label="Spam check"></div>
+        <p class="form-note book-preview" hidden>This preview cannot send the form, because the booking service is not running here. Email hello@wgylabs.com, or use the live site.</p>
+        <p class="err" role="alert"></p>
+        <button class="btn" type="submit" data-label="Get a Free 5-Min Eval Gap Teardown"><span class="bl">Get a Free 5-Min Eval Gap Teardown</span> <span class="ar" aria-hidden="true"></span></button>
+      </form>
+      <div class="sent" hidden tabindex="-1">
+        <p class="cap">Request received</p>
+        <h3>Thanks, we’ve got it.</h3>
+        <p>We’ll email the Loom within one business day.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
+        <p>AI evaluation, reliability, cost and technical readiness. We’ve got your back.</p>
+      </div>
+      <div><h4 class="cap">Services</h4><ul><li><a href="/ai-agent-rescue">Rescue</a></li><li><a href="/ai-evaluation-qa">Evaluation</a></li><li><a href="/ai-compliance-readiness">Readiness</a></li><li><a href="/ai-cost-optimization">Cost</a></li></ul></div>
+      <div><h4 class="cap">Company</h4><ul><li><a href="/teardowns">Teardowns</a></li><li><a href="/checklist">Checklist</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/#about">About</a></li></ul></div>
+      <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="#contact">Free teardown</a></li><li><a href="https://www.linkedin.com/in/kat-fedorova/" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/KatyaFedorova" rel="noopener noreferrer">GitHub</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 WGY Labs</span><span>Working with clients worldwide</span><span>We use Microsoft Clarity to understand how the site is used.</span></div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script src="/loom-form.js"></script>
+</body>
+</html>
