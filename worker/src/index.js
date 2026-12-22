@@ -55,7 +55,7 @@ export default {
       `Revenue per month: ${clean.orders}`,
       `Needs: ${clean.need.join(", ")}`,
       "",
-      "Done by hand today:",
+      "What they told us:",
       clean.message,
       "",
       `Sent: ${new Date().toISOString()}`,

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services — WGY Labs</title>
-<meta name="description" content="What WGY Labs builds, tests and monitors for Shopify and e-commerce brands: operations automation, AI support agents, testing and daily monitoring.">
+<meta name="description" content="Four WGY Labs offers: AI workflow rescue and monitoring, external AI evaluation for B2B SaaS, global AI compliance technical readiness, and AI cost optimization with a quality check.">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230A0A0B%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27500%27 font-size=%2732%27 fill=%27%23F4F4F5%27%3Ew%3C/text%3E%3Cpath d=%27M18 49Q32 55 46 49%27 fill=%27none%27 stroke=%27%23F4F4F5%27 stroke-opacity=%27.6%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +42,7 @@
   .dd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
   .dd summary::-webkit-details-marker{display:none}
   .dd summary::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px)}
-  .dd-menu{position:absolute;top:calc(100% + 22px);left:-24px;width:320px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:2px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);padding:8px 0}
+  .dd-menu{position:absolute;top:calc(100% + 22px);left:-24px;width:360px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:2px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);padding:8px 0}
   .dd-menu a{display:block;padding:14px 24px;border-bottom:1px solid var(--rule)}
   .dd-menu a:last-child{border-bottom:0}
   .dd-menu a:hover{background:#FAFAFB}
@@ -417,10 +417,30 @@
   .pagehead{background:var(--night);color:var(--bone);padding:180px 0 120px}
   @media (max-width:640px){.pagehead{padding:136px 0 88px}}
   .pagehead .cap{color:var(--soft);margin:0 0 24px}
-  .pagehead h1{text-align:left;margin:0 0 28px;max-width:16ch}
+  .pagehead h1{text-align:left;margin:0 0 28px;max-width:18ch}
   .pagehead .sub{font-size:18px;font-weight:300;color:#A6A6AD;max-width:52ch;margin:0 0 44px}
   .pagehead .ctas{justify-content:flex-start}
   .close-cta .two{align-items:center}
+  .offer-block{padding:56px 0 8px;border-top:1px solid var(--ink)}
+  .offer-block:first-of-type{margin-top:8px}
+  .offer-block h2{max-width:22ch}
+  .offer-grid{display:grid;grid-template-columns:1fr 1.25fr .95fr;margin-top:36px;border-top:1px solid var(--rule)}
+  .offer-grid>div{padding:24px 28px 8px 0}
+  .offer-grid>div+div{padding-left:28px;border-left:1px solid var(--rule)}
+  .offer-grid .cap{display:block;color:var(--soft);margin-bottom:10px}
+  .offer-grid p{margin:0;color:var(--mute);font-weight:300;font-size:15.5px}
+  .offer-grid ul{list-style:none;margin:0;padding:0}
+  .offer-grid li{padding:8px 0;border-top:1px solid var(--rule);font-weight:300;font-size:15px}
+  .offer-grid li:first-child{border-top:0;padding-top:0}
+  .offer-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
+  .offer-cta .cap{color:var(--mute)}
+  .regions{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--rule)}
+  .regions div{padding:18px 24px 18px 0;border-bottom:1px solid var(--rule)}
+  .regions div:nth-child(even){padding-left:24px;border-left:1px solid var(--rule)}
+  .regions .cap{display:block;color:var(--soft);margin-bottom:6px}
+  .regions p{margin:0;font-weight:300;color:var(--mute);font-size:15px}
+  .disclaimer{margin:24px 0 0;color:var(--mute);font-weight:300;font-size:15px;max-width:68ch}
+  @media (max-width:900px){.offer-grid,.regions{grid-template-columns:1fr}.offer-grid>div,.offer-grid>div+div,.regions div,.regions div:nth-child(even){padding:20px 0;border-left:0}.offer-grid>div+div{border-top:1px solid var(--rule)}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -440,11 +460,11 @@
       <details class="dd">
         <summary>Services</summary>
         <div class="dd-menu">
-          <a href="/services"><b>All services</b><span>What we build, test and monitor</span></a>
-          <a href="/services#build"><b>Build</b><span>Operations automation and AI support agents</span></a>
-          <a href="/services#test"><b>Test</b><span>Prove your AI agent works before launch</span></a>
-          <a href="/services#monitor"><b>Monitor</b><span>Daily checks, fixes and monthly reports</span></a>
-          <a href="/services#health"><b>AI agent health check</b><span>Audit and tune an existing setup</span></a>
+          <a href="/services"><b>All services</b><span>Four offers, plus operations automation</span></a>
+          <a href="/services#rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+          <a href="/services#eval"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+          <a href="/services#compliance"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+          <a href="/services#cost"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
         </div>
       </details>
       <a href="/case-studies">Case studies</a>
@@ -459,10 +479,10 @@
   <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
     <div class="wrap">
       <p class="cap">Services</p>
-      <a href="/services#build"><b>Build</b><span>Operations automation and AI support agents</span></a>
-      <a href="/services#test"><b>Test</b><span>Prove your AI agent works before launch</span></a>
-      <a href="/services#monitor"><b>Monitor</b><span>Daily checks, fixes and monthly reports</span></a>
-      <a href="/services#health"><b>AI agent health check</b><span>Audit and tune an existing setup</span></a>
+      <a href="/services#rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+      <a href="/services#eval"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+      <a href="/services#compliance"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+      <a href="/services#cost"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
       <div class="mnav-links">
         <a href="/case-studies">Case studies</a>
         <a href="/#pricing">Pricing</a>
@@ -476,18 +496,133 @@
   <div class="pagehead">
     <div class="wrap">
       <p class="cap">Services</p>
-      <h1>We build it, test it, <span>and keep it working.</span></h1>
-      <p class="sub">Operations automation for Shopify and e-commerce brands, with AI only where it earns its place. Every flow is tested before launch and checked every day after it.</p>
-      <div class="ctas"><a class="btn" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><a class="link" href="/#pricing">See pricing <span aria-hidden="true">→</span></a></div>
+      <h1>Four offers. <span>One goal: AI you can trust.</span></h1>
+      <p class="sub">Rescue failing workflows, test AI before it ships, prepare systems for auditors, and cut API spend without dropping quality. Operations automation is still here when that is the job.</p>
+      <div class="ctas"><a class="btn" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><a class="link" href="#rescue">See the offers <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 
+  <section id="offers" class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">01</span><span>The four offers</span></p>
+      <div class="two reveal">
+        <h2>Pick the problem. <span>We’ll tell you if it fits.</span></h2>
+        <p class="lede">Each offer lists who it is for, what you get, and how the work runs. Every call-to-action goes to the same free 30-minute intro call.</p>
+      </div>
+
+      <article class="offer-block reveal" id="rescue">
+        <p class="label cap"><span class="n">01</span><span>Rescue and monitoring</span></p>
+        <h2>AI workflow and agent rescue. <span>Then we keep watch.</span></h2>
+        <div class="offer-grid">
+          <div>
+            <span class="cap">Who it’s for</span>
+            <p>Small and medium businesses that already had AI workflows or agents built by freelancers or agencies, but they are breaking silently, and nobody knows when or why they fail.</p>
+          </div>
+          <div>
+            <span class="cap">What you get</span>
+            <ul>
+              <li>We diagnose and fix the failing workflows and agents</li>
+              <li>Automated checks that score whether the AI still does the right thing</li>
+              <li>Live monitoring and alerts, so a silent failure stops hurting customers or corrupting data</li>
+            </ul>
+          </div>
+          <div>
+            <span class="cap">Engagement</span>
+            <p>A 2-week fixed-fee Rescue and Setup Sprint, then an optional monthly monitoring retainer.</p>
+          </div>
+        </div>
+        <div class="offer-cta"><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Tell us what broke, or what you can no longer trust</span></div>
+      </article>
+
+      <article class="offer-block reveal" id="eval">
+        <p class="label cap"><span class="n">02</span><span>AI evaluation and QA</span></p>
+        <h2>External AI testing for B2B SaaS. <span>Without a 6-month hire.</span></h2>
+        <div class="offer-grid">
+          <div>
+            <span class="cap">Who it’s for</span>
+            <p>B2B SaaS and software teams shipping AI features or agents that need production-grade testing, without spending 3–6 months and $150K+ a year hiring a full-time in-house AI evaluation engineer.</p>
+          </div>
+          <div>
+            <span class="cap">What you get</span>
+            <ul>
+              <li>A golden test set built from real user cases</li>
+              <li>Automated grading, including a second model that scores the answers</li>
+              <li>Trace logs of what the AI did, and pass/fail gates in GitHub so a prompt or model change cannot ship if quality drops</li>
+            </ul>
+          </div>
+          <div>
+            <span class="cap">Engagement</span>
+            <p>A 2-week fixed-fee Eval Sprint, then an optional monthly maintenance retainer.</p>
+          </div>
+        </div>
+        <div class="offer-cta"><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Bring one AI feature you need to keep stable</span></div>
+      </article>
+
+      <article class="offer-block reveal" id="compliance">
+        <p class="label cap"><span class="n">03</span><span>Compliance readiness</span></p>
+        <h2>Technical readiness for AI audits. <span>Not a certificate, and not legal advice.</span></h2>
+        <div class="offer-grid">
+          <div>
+            <span class="cap">Who it’s for</span>
+            <p>FinTech, SaaS and other regulated businesses preparing for AI governance reviews across Europe, the UK, the US, the Middle East, and global ISO work.</p>
+          </div>
+          <div>
+            <span class="cap">What you get</span>
+            <ul>
+              <li>Automated evaluation benchmarks and full trace logs</li>
+              <li>Guardrails against made-up or unsafe answers</li>
+              <li>Human review on high-stakes decisions, plus the technical risk notes an auditor will ask for</li>
+            </ul>
+          </div>
+          <div>
+            <span class="cap">Engagement</span>
+            <p>A scoped technical readiness project. We prepare the systems. Your counsel and auditor own the legal sign-off.</p>
+          </div>
+        </div>
+        <div class="regions">
+          <div><span class="cap">Europe</span><p>EU AI Act and DORA: logs, testing, human oversight and operational resilience evidence.</p></div>
+          <div><span class="cap">Global</span><p>ISO/IEC 42001: the technical controls an AI management system expects to see running.</p></div>
+          <div><span class="cap">United States</span><p>NIST AI RMF, plus HIPAA and FINRA where health or broker-dealer rules apply.</p></div>
+          <div><span class="cap">United Kingdom</span><p>FCA and ICO expectations: accountability, monitoring, and records of automated decisions.</p></div>
+          <div><span class="cap">Middle East</span><p>UAE DIFC and ADGM, UAE PDPL, and Saudi SDAIA and SAMA expectations for governed AI.</p></div>
+          <div><span class="cap">What this is not</span><p>We do not issue official certifications, and we do not give legal advice. We do the engineering before the auditor arrives.</p></div>
+        </div>
+        <p class="disclaimer">This offer is technical engineering readiness and implementation. It prepares your systems for auditors. It is not legal advice and it is not an official certification sign-off.</p>
+        <div class="offer-cta"><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Tell us which markets and reviews you are preparing for</span></div>
+      </article>
+
+      <article class="offer-block reveal" id="cost">
+        <p class="label cap"><span class="n">04</span><span>Cost optimization</span></p>
+        <h2>Lower AI API bills. <span>With proof that quality holds.</span></h2>
+        <div class="offer-grid">
+          <div>
+            <span class="cap">Who it’s for</span>
+            <p>Seed to Series B SaaS teams whose OpenAI, Anthropic or Gemini API bills are eating into gross margin.</p>
+          </div>
+          <div>
+            <span class="cap">What you get</span>
+            <ul>
+              <li>Smart routing to the cheapest model that still does the job</li>
+              <li>Prompt and semantic caching, shorter context, and smaller or open-weight models where they fit</li>
+              <li>An automated eval benchmark that must pass before any cost cut ships</li>
+            </ul>
+          </div>
+          <div>
+            <span class="cap">Engagement</span>
+            <p>A 2-week fixed-fee Audit and Optimization Sprint, then an optional ongoing retainer. Savings depend on the current setup. The target range is 30–60% lower API spend, and we only ship a change after the quality check holds.</p>
+          </div>
+        </div>
+        <div class="offer-cta"><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Bring last month’s API bill and one live AI feature</span></div>
+      </article>
+    </div>
+  </section>
+
   <section id="services" class="light-sec">
     <div class="wrap">
-      <p class="label cap"><span class="n">01</span><span>What we do</span></p>
+      <p class="label cap"><span class="n">02</span><span>Operations automation</span></p>
       <div class="two reveal">
-        <h2>Three services, <span>one goal: nothing fails quietly.</span></h2>
-        <p class="lede">First we spend a week inside your operations and hand you a ranked plan: what to change, and in what order. Then we build it one phase at a time, on n8n or custom code, with AI agents only where they take real work off your team.</p>
+        <h2>Build, test, monitor. <span>Still here for operations work.</span></h2>
+        <p class="lede">If the job is day-to-day operations, we still map the work, automate what is worth automating, and keep it running. First we spend a week inside the operation and hand you a ranked plan.</p>
       </div>
       <div class="cols reveal">
         <div class="svc" id="build"><span class="cap">01</span><h3>Build</h3><p>Operations automation for the work your team still does by hand.</p>
@@ -501,7 +636,7 @@
   </section>
   <section id="health" class="light-sec">
     <div class="wrap">
-      <p class="label cap"><span class="n">02</span><span>Already have automations?</span></p>
+      <p class="label cap"><span class="n">03</span><span>Already have automations?</span></p>
       <div class="two reveal">
         <h2>AI agent health check. <span>From $1,000.</span></h2>
         <p class="lede">For setups that already run but don’t feel reliable. We test your existing automations and AI support agent against real tickets and orders, find where they fail or give wrong answers, and tune the rules and handovers.</p>
@@ -511,7 +646,7 @@
 
   <section id="flow" class="light-sec">
     <div class="wrap">
-      <p class="label cap"><span class="n">03</span><span>How we build</span></p>
+      <p class="label cap"><span class="n">04</span><span>How we build</span></p>
       <div class="sub-h reveal" style="margin-top:0">
         <h3>How we build: one flow at a time.</h3>
         <p>After the audit, we split your operations into flows, then take each one through the same loop.</p>
@@ -530,7 +665,7 @@
 
   <section id="care" class="dark-sec">
     <div class="wrap">
-      <p class="label cap"><span class="n">04</span><span>After launch</span></p>
+      <p class="label cap"><span class="n">05</span><span>After launch</span></p>
       <div class="sub-h reveal" style="margin-top:0">
         <h3>We don’t leave after launch.</h3>
         <p>When a build is done, you have a working setup that’s yours to keep. But businesses change: a new product, a new market, a new partner, a flow that needs to work differently. Our support and maintenance package keeps everything running and adapts it with you.</p>
@@ -547,7 +682,7 @@
 
   <section id="checks" class="light-sec">
     <div class="wrap">
-      <p class="label cap"><span class="n">05</span><span>Monitoring</span></p>
+      <p class="label cap"><span class="n">06</span><span>Monitoring</span></p>
       <div class="two reveal">
         <h2>Everything you check by hand, <span>checked for you.</span></h2>
         <p class="lede">Monitoring isn’t only “is it running.” We check that each automation does the right thing, with the right data, inside the limits you set.</p>
@@ -568,7 +703,7 @@
   <section class="close-cta light-sec">
     <div class="wrap">
       <div class="two reveal">
-        <h2>Not sure which you need? <span>Tell us what you still check by hand.</span></h2>
+        <h2>Not sure which you need? <span>Tell us what your AI needs next.</span></h2>
         <div><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a></div>
       </div>
     </div>
@@ -580,9 +715,9 @@
     <div class="foot">
       <div>
         <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
-        <p>Operations automation for Shopify brands. We’ve got your back.</p>
+        <p>AI evaluation, reliability, cost and technical readiness. We’ve got your back.</p>
       </div>
-      <div><h4 class="cap">Services</h4><ul><li><a href="/services#build">Build</a></li><li><a href="/services#test">Test</a></li><li><a href="/services#monitor">Monitor</a></li><li><a href="/#pricing">Pricing</a></li></ul></div>
+      <div><h4 class="cap">Services</h4><ul><li><a href="/services#rescue">Rescue</a></li><li><a href="/services#eval">Evaluation</a></li><li><a href="/services#compliance">Readiness</a></li><li><a href="/services#cost">Cost</a></li></ul></div>
       <div><h4 class="cap">Company</h4><ul><li><a href="/#about">About</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/#process">Process</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
       <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="/#contact">Book a call</a></li></ul></div>
     </div>
