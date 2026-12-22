@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Easi Breezi case study — WGY Labs</title>
 <meta name="description" content="How WGY Labs helped Easi Breezi, maker of an air-filtering system for bikes and helmets, avoid a planned hire by fixing silent failures and automating its operations. Proof of reliability-first work.">
+<link rel="canonical" href="https://wgylabs.com/case-studies">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wgylabs.com/case-studies">
+<meta property="og:title" content="Easi Breezi case study — WGY Labs">
+<meta property="og:description" content="Silent failures fixed, then kept from coming back. About $50k a year saved, and no new hire.">
+<meta property="og:image" content="https://wgylabs.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Easi Breezi case study — WGY Labs">
+<meta name="twitter:description" content="Silent failures fixed, then kept from coming back. About $50k a year saved, and no new hire.">
+<meta name="twitter:image" content="https://wgylabs.com/og-image.png">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230A0A0B%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27500%27 font-size=%2732%27 fill=%27%23F4F4F5%27%3Ew%3C/text%3E%3Cpath d=%27M18 49Q32 55 46 49%27 fill=%27none%27 stroke=%27%23F4F4F5%27 stroke-opacity=%27.6%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +66,7 @@
   .menu-btn[aria-expanded=true] .menu-ico{background:transparent}
   .menu-btn[aria-expanded=true] .menu-ico::before{transform:translateY(4px) rotate(45deg)}
   .menu-btn[aria-expanded=true] .menu-ico::after{transform:translateY(-4px) rotate(-45deg)}
-  .mnav{background:var(--night);color:var(--bone);border-top:1px solid var(--rule-d);max-height:calc(100vh - 72px);overflow-y:auto}
+  .mnav{background:var(--night);color:var(--bone);border-top:1px solid var(--rule-d);min-height:calc(100vh - 72px);max-height:calc(100vh - 72px);overflow-y:auto}
   .mnav .wrap{padding-top:16px;padding-bottom:28px}
   .mnav .cap{color:var(--soft);margin:12px 0 6px}
   .mnav a{display:block;padding:14px 0;border-bottom:1px solid var(--rule-d)}
@@ -579,7 +589,7 @@
       <details class="dd">
         <summary>Services</summary>
         <div class="dd-menu">
-          <a href="/services"><b>All services</b><span>Four offers, plus operations automation</span></a>
+          <a href="/services"><b>All services</b><span>Rescue, evaluation, readiness and cost</span></a>
           <a href="/services#rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
           <a href="/services#eval"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
           <a href="/services#compliance"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
@@ -664,7 +674,7 @@
   <section class="close-cta light-sec">
     <div class="wrap">
       <div class="two reveal">
-        <h2>Not sure which you need? <span>Tell us what your AI needs next.</span></h2>
+        <h2>Not sure which you need? <span>Send one broken workflow, or book a call.</span></h2>
         <div><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a></div>
       </div>
     </div>
@@ -692,6 +702,8 @@
     function upd(){
       var y=72,isLight=false;
       light.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)isLight=true;});
+      var foot=document.querySelector('footer');
+      if(foot){var fr=foot.getBoundingClientRect();if(fr.top<=y&&fr.bottom>y)isLight=false;}
       h.classList.toggle('light',isLight);
       h.classList.toggle('solid',!isLight&&scrollY>40);
       if(meta)meta.content=isLight?'#FFFFFF':'#0A0A0B';

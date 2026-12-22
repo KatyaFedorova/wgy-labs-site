@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services — WGY Labs</title>
 <meta name="description" content="Four WGY Labs offers: AI workflow rescue and monitoring, external AI evaluation for B2B SaaS, global AI compliance technical readiness, and AI cost optimization with a quality check.">
+<link rel="canonical" href="https://wgylabs.com/services">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wgylabs.com/services">
+<meta property="og:title" content="Services — WGY Labs">
+<meta property="og:description" content="Rescue failing AI, evaluate it before it ships, prepare systems for auditors, and cut API spend without dropping quality.">
+<meta property="og:image" content="https://wgylabs.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Services — WGY Labs">
+<meta name="twitter:description" content="Rescue failing AI, evaluate it before it ships, prepare systems for auditors, and cut API spend without dropping quality.">
+<meta name="twitter:image" content="https://wgylabs.com/og-image.png">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230A0A0B%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27500%27 font-size=%2732%27 fill=%27%23F4F4F5%27%3Ew%3C/text%3E%3Cpath d=%27M18 49Q32 55 46 49%27 fill=%27none%27 stroke=%27%23F4F4F5%27 stroke-opacity=%27.6%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +66,7 @@
   .menu-btn[aria-expanded=true] .menu-ico{background:transparent}
   .menu-btn[aria-expanded=true] .menu-ico::before{transform:translateY(4px) rotate(45deg)}
   .menu-btn[aria-expanded=true] .menu-ico::after{transform:translateY(-4px) rotate(-45deg)}
-  .mnav{background:var(--night);color:var(--bone);border-top:1px solid var(--rule-d);max-height:calc(100vh - 72px);overflow-y:auto}
+  .mnav{background:var(--night);color:var(--bone);border-top:1px solid var(--rule-d);min-height:calc(100vh - 72px);max-height:calc(100vh - 72px);overflow-y:auto}
   .mnav .wrap{padding-top:16px;padding-bottom:28px}
   .mnav .cap{color:var(--soft);margin:12px 0 6px}
   .mnav a{display:block;padding:14px 0;border-bottom:1px solid var(--rule-d)}
@@ -421,6 +431,8 @@
   .pagehead .sub{font-size:18px;font-weight:300;color:#A6A6AD;max-width:52ch;margin:0 0 44px}
   .pagehead .ctas{justify-content:flex-start}
   .close-cta .two{align-items:center}
+  #process .loop{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:1000px){#process .loop{grid-template-columns:1fr}}
   .offer-block{padding:56px 0 8px;border-top:1px solid var(--ink)}
   .offer-block:first-of-type{margin-top:8px}
   .offer-block h2{max-width:22ch}
@@ -460,7 +472,7 @@
       <details class="dd">
         <summary>Services</summary>
         <div class="dd-menu">
-          <a href="/services"><b>All services</b><span>Four offers, plus operations automation</span></a>
+          <a href="/services"><b>All services</b><span>Rescue, evaluation, readiness and cost</span></a>
           <a href="/services#rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
           <a href="/services#eval"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
           <a href="/services#compliance"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
@@ -497,8 +509,8 @@
     <div class="wrap">
       <p class="cap">Services</p>
       <h1>Four offers. <span>One goal: AI you can trust.</span></h1>
-      <p class="sub">Rescue failing workflows, test AI before it ships, prepare systems for auditors, and cut API spend without dropping quality. Operations automation is still here when that is the job.</p>
-      <div class="ctas"><a class="btn" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><a class="link" href="#rescue">See the offers <span aria-hidden="true">→</span></a></div>
+      <p class="sub">Rescue failing workflows, test AI before it ships, prepare systems for auditors, and cut API spend without dropping quality.</p>
+      <div class="ctas"><a class="btn" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><a class="link" href="/?intent=loom#contact">Free 5-minute Loom teardown <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 
@@ -617,93 +629,24 @@
     </div>
   </section>
 
-  <section id="services" class="light-sec">
+  <section id="process" class="light-sec">
     <div class="wrap">
-      <p class="label cap"><span class="n">02</span><span>Operations automation</span></p>
+      <p class="label cap"><span class="n">02</span><span>How we work</span></p>
       <div class="two reveal">
-        <h2>Build, test, monitor. <span>Still here for operations work.</span></h2>
-        <p class="lede">If the job is day-to-day operations, we still map the work, automate what is worth automating, and keep it running. First we spend a week inside the operation and hand you a ranked plan.</p>
-      </div>
-      <div class="cols reveal">
-        <div class="svc" id="build"><span class="cap">01</span><h3>Build</h3><p>Operations automation for the work your team still does by hand.</p>
-          <ul><li>Operations review: map the flow and cut steps you don’t need</li><li>Order, inventory and 3PL workflows</li><li>AI support agents for order status, returns and edits</li><li>Reporting and marketing operations</li></ul></div>
-        <div class="svc" id="test"><span class="cap">02</span><h3>Test</h3><p>Evidence your AI agent works before customers see it.</p>
-          <ul><li>Test sets built from your real tickets</li><li>Re-testing on every prompt or model change</li><li>Health checks for existing Gorgias, Shopify Flow and AI agent setups</li></ul></div>
-        <div class="svc" id="monitor"><span class="cap">03</span><h3>Monitor</h3><p>Daily checks and monthly upkeep, so everything keeps working.</p>
-          <ul><li>Alerts when anything stops or drifts</li><li>Monthly quality and savings report</li><li>Fixes when apps and APIs change</li></ul></div>
-      </div>
-    </div>
-  </section>
-  <section id="health" class="light-sec">
-    <div class="wrap">
-      <p class="label cap"><span class="n">03</span><span>Already have automations?</span></p>
-      <div class="two reveal">
-        <h2>AI agent health check. <span>From $1,000.</span></h2>
-        <p class="lede">For setups that already run but don’t feel reliable. We test your existing automations and AI support agent against real tickets and orders, find where they fail or give wrong answers, and tune the rules and handovers.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="flow" class="light-sec">
-    <div class="wrap">
-      <p class="label cap"><span class="n">04</span><span>How we build</span></p>
-      <div class="sub-h reveal" style="margin-top:0">
-        <h3>How we build: one flow at a time.</h3>
-        <p>After the audit, we split your operations into flows, then take each one through the same loop.</p>
-      </div>
-      <ul class="chips reveal"><li>Taking the order</li><li>Preparing the product</li><li>Delivery</li><li>Logistics partner</li><li>Customer updates</li><li>Installation</li><li>Reviews</li></ul>
-      <ol class="loop reveal">
-        <li><b>Map</b><span>With you and the people who run it, we write down how the flow works today.</span></li>
-        <li><b>Choose</b><span>We give you a few ways to do it, comparing upkeep, running cost, risks and downsides, and time to build. You pick.</span></li>
-        <li><b>Release</b><span>We build it and release it into your real operations, testing it live with your team.</span></li>
-        <li><b>Adjust</b><span>We make any changes you ask for until the flow runs smoothly.</span></li>
-        <li><b>Next flow</b><span>Only once it’s done do we move on to the next one.</span></li>
-      </ol>
-
-    </div>
-  </section>
-
-  <section id="care" class="dark-sec">
-    <div class="wrap">
-      <p class="label cap"><span class="n">05</span><span>After launch</span></p>
-      <div class="sub-h reveal" style="margin-top:0">
-        <h3>We don’t leave after launch.</h3>
-        <p>When a build is done, you have a working setup that’s yours to keep. But businesses change: a new product, a new market, a new partner, a flow that needs to work differently. Our support and maintenance package keeps everything running and adapts it with you.</p>
+        <h2>Three steps. <span>Then it stays watched.</span></h2>
+        <p class="lede">One path for every offer. Start small, prove the change, then keep it from failing quietly.</p>
       </div>
       <ol class="loop reveal">
-        <li><b>Watch</b><span>Daily checks on every automation and AI reply, with alerts the moment something stops or drifts.</span></li>
-        <li><b>Fix</b><span>When an app, API or model changes, we repair it, usually before your team notices. Included in the plan.</span></li>
-        <li><b>Support</b><span>A named person your team can message with questions, small changes and new ideas.</span></li>
-        <li><b>Report</b><span>A short monthly report on what ran, what broke, what we fixed and the time saved.</span></li>
-        <li><b>Grow</b><span>On Monitor and grow ($2,000 / month), we also build one new automation for you each month.</span></li>
+        <li><b>Send one workflow</b><span>Share one broken workflow or API setup for a free 5-minute Loom teardown, or book a 30-minute call.</span></li>
+        <li><b>Run a 2-week sprint</b><span>We diagnose, put the fix, tests, cost changes or audit evidence in place, and prove quality before anything ships.</span></li>
+        <li><b>Keep watch</b><span>Optional monthly monitoring: alerts when something stops or drifts, and fixes when models or APIs change.</span></li>
       </ol>
-    </div>
-  </section>
-
-  <section id="checks" class="light-sec">
-    <div class="wrap">
-      <p class="label cap"><span class="n">06</span><span>Monitoring</span></p>
-      <div class="two reveal">
-        <h2>Everything you check by hand, <span>checked for you.</span></h2>
-        <p class="lede">Monitoring isn’t only “is it running.” We check that each automation does the right thing, with the right data, inside the limits you set.</p>
-      </div>
-      <table class="tbl reveal">
-        <thead><tr><th scope="col" class="cap">Check</th><th scope="col" class="cap">What it catches</th><th scope="col" class="cap">How often</th></tr></thead>
-        <tbody>
-          <tr><td>Run health</td><td>Workflows that stopped, failed or slowed down, including silent failures with no error message.</td><td class="freq">Continuous</td></tr>
-          <tr><td>AI answer quality</td><td>A sample of real AI replies scored for accuracy, tone and correct policy. Catches made-up answers early.</td><td class="freq">Daily</td></tr>
-          <tr><td>Money and limits</td><td>Refunds, discounts or credits outside the rules you approved. Anything above the limit goes to a person.</td><td class="freq">Every action</td></tr>
-          <tr><td>Data mapping</td><td>Field and API changes after app updates that send wrong or incomplete data between tools.</td><td class="freq">Daily</td></tr>
-          <tr><td>Regression tests</td><td>Changes in behaviour after a prompt, model or app update, tested against your saved test set.</td><td class="freq">Every change</td></tr>
-          <tr><td>Business results</td><td>Hours saved, tickets resolved and handover rate, reported so you can see what it’s worth.</td><td class="freq">Monthly</td></tr>
-        </tbody>
-      </table>
     </div>
   </section>
   <section class="close-cta light-sec">
     <div class="wrap">
       <div class="two reveal">
-        <h2>Not sure which you need? <span>Tell us what your AI needs next.</span></h2>
+        <h2>Not sure which you need? <span>Send one broken workflow, or book a call.</span></h2>
         <div><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a></div>
       </div>
     </div>
@@ -731,6 +674,8 @@
     function upd(){
       var y=72,isLight=false;
       light.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)isLight=true;});
+      var foot=document.querySelector('footer');
+      if(foot){var fr=foot.getBoundingClientRect();if(fr.top<=y&&fr.bottom>y)isLight=false;}
       h.classList.toggle('light',isLight);
       h.classList.toggle('solid',!isLight&&scrollY>40);
       if(meta)meta.content=isLight?'#FFFFFF':'#0A0A0B';

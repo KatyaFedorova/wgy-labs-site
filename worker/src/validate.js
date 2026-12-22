@@ -2,7 +2,7 @@
 // Monthly revenue bands (current form) plus the old order-count bands, still accepted so older pages keep working.
 export const REVENUE = ["Under $50k", "$50k to $200k", "$200k to $1M", "Over $1M"];
 export const ORDERS = [...REVENUE, "Under 500", "500 to 2,000", "2,000 to 10,000", "Over 10,000"];
-export const NEEDS = ["New automations", "AI support agent", "Fix or monitor existing setup", "Not sure yet", "Rescue and monitoring", "AI evaluation and QA", "Compliance readiness", "Cost optimization"];
+export const NEEDS = ["New automations", "AI support agent", "Fix or monitor existing setup", "Not sure yet", "Rescue and monitoring", "AI evaluation and QA", "Compliance readiness", "Cost optimization", "Free Loom teardown"];
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
