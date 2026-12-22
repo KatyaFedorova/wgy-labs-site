@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Workflow & Agent Rescue, Observability & Stabilization | WGY Labs</title>
+<meta name="description" content="Rescue AI workflows and agents that fail silently in production. We fix the flow, add traces, and watch it after launch.">
+<link rel="canonical" href="https://wgylabs.com/ai-agent-rescue">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wgylabs.com/ai-agent-rescue">
+<meta property="og:title" content="AI Workflow & Agent Rescue, Observability & Stabilization | WGY Labs">
+<meta property="og:description" content="Rescue AI workflows and agents that fail silently in production. We fix the flow, add traces, and watch it after launch.">
+<meta property="og:image" content="https://wgylabs.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Workflow & Agent Rescue, Observability & Stabilization | WGY Labs">
+<meta name="twitter:description" content="Rescue AI workflows and agents that fail silently in production. We fix the flow, add traces, and watch it after launch.">
+<meta name="twitter:image" content="https://wgylabs.com/og-image.png">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230A0A0B%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27500%27 font-size=%2732%27 fill=%27%23F4F4F5%27%3Ew%3C/text%3E%3Cpath d=%27M18 49Q32 55 46 49%27 fill=%27none%27 stroke=%27%23F4F4F5%27 stroke-opacity=%27.6%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#0A0A0B;--night-2:#141416;--bone:#F4F4F5;--light:#F5F6F7;--paper:#FFFFFF;--ink:#111113;--mute:#64646B;--soft:#9898A0;--rule:#E5E6E9;--rule-d:rgba(244,244,245,.12);--rose:#B2432D;--rose-d:#F0A08C}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Geist,system-ui,sans-serif;font-weight:400;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:1px solid currentColor;outline-offset:4px}
+  [hidden]{display:none!important}
+  [id]{scroll-margin-top:80px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  @media (max-width:640px){.wrap{padding:0 20px}}
+  .cap{font-family:"Geist Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+  .bar{position:fixed;top:0;left:0;right:0;z-index:20;color:var(--bone);border-bottom:1px solid transparent;transition:background .5s,color .5s,border-color .5s}
+  .bar.solid{background:rgba(11,11,10,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--rule-d)}
+  .bar.light{background:rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);border-bottom-color:var(--rule)}
+  .bar.open{background:var(--night);color:var(--bone);border-bottom-color:var(--rule-d)}
+  .bar>.wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:inline-flex;flex-direction:column;line-height:1;white-space:nowrap}
+  .logo .lw{font-weight:500;font-size:19px;letter-spacing:-.04em}
+  .logo .lw span{font-weight:300}
+  .logo svg{width:100%;height:6px;margin-top:3px}
+  .logo path{stroke:currentColor;opacity:.55}
+  nav.main{display:flex;align-items:center;gap:24px;font-size:13.5px}
+  nav.main>a,.dd summary{opacity:.62;transition:opacity .2s}
+  nav.main>a:hover,.dd summary:hover,.dd[open] summary{opacity:1}
+  .dd{position:relative}
+  .dd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+  .dd summary::-webkit-details-marker{display:none}
+  .dd summary::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+  .dd-menu{position:absolute;top:calc(100% + 22px);left:-24px;width:360px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:2px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);padding:8px 0}
+  .dd-menu a{display:block;padding:14px 24px;border-bottom:1px solid var(--rule)}
+  .dd-menu a:last-child{border-bottom:0}
+  .dd-menu a:hover{background:#FAFAFB}
+  .dd-menu b{display:block;font-weight:400;font-size:15px}
+  .dd-menu span{display:block;color:var(--mute);font-size:13px;font-weight:300}
+  .bar-actions{display:flex;align-items:center;gap:12px}
+  .menu-btn{display:none;align-items:center;gap:10px;height:38px;padding:0 14px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:2px;font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:.85}
+  .menu-ico,.menu-ico::before,.menu-ico::after{display:block;width:14px;height:1px;background:currentColor;position:relative;transition:transform .2s,background .2s}
+  .menu-ico::before,.menu-ico::after{content:"";position:absolute;left:0}
+  .menu-ico::before{top:-4px}.menu-ico::after{top:4px}
+  .menu-btn[aria-expanded=true] .menu-ico{background:transparent}
+  .menu-btn[aria-expanded=true] .menu-ico::before{transform:translateY(4px) rotate(45deg)}
+  .menu-btn[aria-expanded=true] .menu-ico::after{transform:translateY(-4px) rotate(-45deg)}
+  .mnav{background:var(--night);color:var(--bone);border-top:1px solid var(--rule-d);min-height:calc(100vh - 72px);max-height:calc(100vh - 72px);overflow-y:auto}
+  .mnav .wrap{padding-top:16px;padding-bottom:28px}
+  .mnav .cap{color:var(--soft);margin:12px 0 6px}
+  .mnav a{display:block;padding:14px 0;border-bottom:1px solid var(--rule-d)}
+  .mnav a b{display:block;font-weight:400;font-size:17px}
+  .mnav a span{display:block;color:var(--soft);font-size:14px;font-weight:300}
+  .mnav-links{margin-top:18px}
+  .mnav-links a{font-size:20px;font-weight:300;letter-spacing:-.02em}
+  @media (max-width:1100px){nav.main{gap:18px}}
+  @media (max-width:860px){nav.main{display:none}.menu-btn{display:inline-flex}}
+  @media (min-width:861px){.mnav{display:none!important}}
+  @media (max-width:400px){.bar .btn .bl{display:none}.bar .btn::after{content:"Ask"}}
+  .btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:18px;height:54px;padding:0 26px 0 30px;border-radius:2px;cursor:pointer;
+    font-family:"Geist Mono",monospace;font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;
+    background:var(--bone);color:var(--night);border:1px solid var(--bone);transition:color .45s cubic-bezier(.6,0,.2,1)}
+  .btn::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1);z-index:-1}
+  .btn:hover::before{transform:scaleX(1)}
+  .btn .ar{display:inline-block;width:22px;height:1px;background:currentColor;position:relative;transition:width .35s cubic-bezier(.6,0,.2,1)}
+  .btn .ar::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+  .btn:hover .ar{width:32px}
+  .btn.dark{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+  .btn.dark::before{background:#2A2A2E}
+  .bar .btn{height:38px;padding:0 16px;gap:0;background:transparent;color:inherit;border-color:currentColor;font-size:11px;opacity:.9}
+  .bar .btn::before{background:var(--bone)}
+  .bar .btn:hover{color:var(--night)}
+  .bar.light .btn::before{background:var(--ink)}
+  .bar.light .btn:hover{color:var(--bone)}
+  .link{display:inline-flex;align-items:center;gap:10px;padding-bottom:3px;border-bottom:1px solid currentColor;font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:gap .25s}
+  .link:hover{gap:14px}
+  @media (prefers-reduced-motion:reduce){.btn,.btn::before,.btn .ar,.link{transition:none}}
+  h1{font-weight:300;font-size:clamp(34px,4.6vw,64px);line-height:1.06;letter-spacing:-.05em;margin:0;text-wrap:balance}
+  h1 span{color:#8C8C93}
+  h2{font-weight:300;font-size:clamp(30px,3.8vw,50px);line-height:1.06;letter-spacing:-.045em;margin:0;max-width:20ch}
+  h2 span{color:var(--soft)}
+  h3{font-weight:400;letter-spacing:-.025em;margin:0}
+  section{padding:96px 0}
+  @media (max-width:640px){section{padding:64px 0}}
+  .light-sec+.light-sec{border-top:1px solid var(--rule)}
+  .dark-sec{--ink:#F4F4F5;--mute:#A6A6AD;--soft:#75757C;--rule:rgba(244,244,245,.12);--paper:#0A0A0B;background:var(--night);color:var(--ink)}
+  .label{display:flex;gap:16px;align-items:baseline;color:var(--mute);margin:0 0 24px}
+  .label .n{color:var(--ink)}
+  .lede{font-weight:300;font-size:17px;color:var(--mute);max-width:54ch;margin:20px 0 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .two .lede{margin:0}
+  @media (max-width:900px){.two{grid-template-columns:1fr;gap:28px}}
+  .pagehead{background:var(--night);color:var(--bone);padding:180px 0 96px}
+  @media (max-width:640px){.pagehead{padding:136px 0 72px}}
+  .pagehead .cap{color:var(--soft);margin:0 0 24px}
+  .pagehead h1{text-align:left;margin:0 0 28px;max-width:22ch}
+  .pagehead .sub{font-size:18px;font-weight:300;color:#A6A6AD;max-width:56ch;margin:0 0 44px}
+  .pagehead .ctas{display:flex;gap:36px;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+  @media (max-width:520px){.pagehead .ctas{flex-direction:column;align-items:stretch;gap:24px}.pagehead .ctas .btn{width:100%}}
+  .fails{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--ink)}
+  .fails li{display:grid;grid-template-columns:200px 1fr 1.3fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+  .fails .cap{color:var(--rose)}
+  .fails h3{font-size:22px}
+  .fails p{margin:0;color:var(--mute);font-weight:300}
+  @media (max-width:860px){.fails li{grid-template-columns:1fr;gap:8px}}
+  .compare{display:grid;grid-template-columns:1fr 1fr;margin-top:48px;border-top:1px solid var(--ink)}
+  .compare>div{padding:28px 32px 0 0}
+  .compare>div+div{padding-left:32px;border-left:1px solid var(--rule)}
+  .compare .cap{display:block;color:var(--mute);margin-bottom:12px}
+  .compare p{margin:0;color:var(--mute);font-weight:300}
+  .compare .end{display:block;font-weight:300;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.04em;margin-top:16px;color:var(--ink)}
+  .compare>div:first-child .end{color:var(--soft)}
+  @media (max-width:760px){.compare{grid-template-columns:1fr}.compare>div,.compare>div+div{padding:28px 0;border-left:0}}
+  .note{margin-top:28px;color:var(--soft);font-weight:300}
+  .offer-grid{display:grid;grid-template-columns:1fr 1.25fr .95fr;margin-top:36px;border-top:1px solid var(--rule)}
+  .offer-grid>div{padding:24px 28px 8px 0}
+  .offer-grid>div+div{padding-left:28px;border-left:1px solid var(--rule)}
+  .offer-grid .cap{display:block;color:var(--soft);margin-bottom:10px}
+  .offer-grid p{margin:0;color:var(--mute);font-weight:300;font-size:15.5px}
+  .offer-grid ul{list-style:none;margin:0;padding:0}
+  .offer-grid li{padding:8px 0;border-top:1px solid var(--rule);font-weight:300;font-size:15px}
+  .offer-grid li:first-child{border-top:0;padding-top:0}
+  @media (max-width:900px){.offer-grid{grid-template-columns:1fr}.offer-grid>div,.offer-grid>div+div{padding:20px 0;border-left:0}.offer-grid>div+div{border-top:1px solid var(--rule)}}
+  .chips{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .chips li{padding:8px 16px;border:1px solid var(--rule);border-radius:2px;font-size:14px;font-weight:300;background:var(--paper)}
+  .regions{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--rule)}
+  .regions div{padding:18px 24px 18px 0;border-bottom:1px solid var(--rule)}
+  .regions div:nth-child(even){padding-left:24px;border-left:1px solid var(--rule)}
+  .regions .cap{display:block;color:var(--soft);margin-bottom:6px}
+  .regions p{margin:0;font-weight:300;color:var(--mute);font-size:15px}
+  .disclaimer{margin:24px 0 0;color:var(--mute);font-weight:300;font-size:15px;max-width:68ch}
+  @media (max-width:900px){.regions{grid-template-columns:1fr}.regions div,.regions div:nth-child(even){padding:20px 0;border-left:0}}
+  .faq{margin-top:40px;border-top:1px solid var(--ink);max-width:900px}
+  .faq details{border-bottom:1px solid var(--rule)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:18px 0;font-size:19px;font-weight:300;letter-spacing:-.025em}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 12px no-repeat;transition:transform .3s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{margin:0 0 28px;color:var(--mute);font-weight:300;max-width:66ch}
+  .offer-list{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+  .offer-list li{border-bottom:1px solid var(--rule)}
+  .offer-list li:nth-child(odd){padding-right:32px}
+  .offer-list li:nth-child(even){padding-left:32px;border-left:1px solid var(--rule)}
+  .offer-list a{display:block;padding:28px 0}
+  .offer-list .cap{display:block;color:var(--soft)}
+  .offer-list h3{margin:8px 0;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.035em}
+  .offer-list p{margin:0;color:var(--mute);font-weight:300}
+  @media (max-width:760px){.offer-list{grid-template-columns:1fr}.offer-list li:nth-child(odd),.offer-list li:nth-child(even){padding:0;border-left:0}}
+  .rubric{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--ink);counter-reset:rb}
+  .rubric li{counter-increment:rb;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .rubric li::before{content:counter(rb,decimal-leading-zero);font-family:"Geist Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--soft);padding-top:4px}
+  .rubric b{display:block;font-weight:400}
+  .rubric span{display:block;color:var(--mute);font-weight:300;font-size:15px}
+  .checks-page{margin-top:36px;border-top:1px solid var(--ink)}
+  .checks-page h3{margin:28px 0 8px;font-weight:300;font-size:24px;letter-spacing:-.03em}
+  .checks-page ol{margin:0;padding:0;list-style:none}
+  .checks-page li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule);font-weight:300}
+  .checks-page li i{font-style:normal;font-family:"Geist Mono",monospace;font-size:11.5px;letter-spacing:.12em;color:var(--soft);padding-top:4px}
+  .contact{background:var(--night);color:var(--bone);padding:104px 0}
+  @media (max-width:640px){.contact{padding:72px 0}}
+  .contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:start}
+  @media (max-width:960px){.contact .grid{grid-template-columns:1fr;gap:56px}}
+  .contact h2 span{color:#8C8C93}
+  .contact .lede{color:#A6A6AD}
+  .call-list{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--rule-d)}
+  .call-list li{padding:16px 0;border-bottom:1px solid var(--rule-d);font-weight:300;color:#CFCFD4;display:grid;grid-template-columns:40px 1fr}
+  .call-list li span{font-family:"Geist Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--soft);padding-top:4px}
+  .book{display:flex;flex-direction:column;gap:18px}
+  .field{display:flex;flex-direction:column;gap:8px;border:0;margin:0;padding:0;min-width:0}
+  .field label,.field legend{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:0}
+  .field input:not([type=checkbox]),.field select,.field textarea{font:inherit;font-size:16px;font-weight:300;color:var(--bone);background:transparent;border:0;border-bottom:1px solid rgba(244,244,245,.28);border-radius:0;padding:10px 0;width:100%;transition:border-color .2s}
+  .field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 10px) 52%,calc(100% - 5px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px}
+  .field select option{background:var(--night);color:var(--bone)}
+  .field input::placeholder{color:#5E5E64}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--bone)}
+  .ferr,.err{margin:0;color:var(--rose-d);font-size:13.5px;font-weight:400}
+  .ferr:empty,.err:empty{display:none}
+  .field [aria-invalid=true]{border-bottom-color:var(--rose-d)!important}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .turnstile{min-height:65px}
+  .form-note{margin:0;color:var(--soft);font-weight:300;font-size:14.5px}
+  .book .btn{align-self:flex-start;margin-top:8px}
+  .book .btn[disabled]{opacity:.6;cursor:progress}
+  @media (max-width:520px){.book .btn{align-self:stretch}}
+  .sent{display:flex;flex-direction:column;gap:18px;padding:48px 0;border-top:1px solid var(--rule-d);border-bottom:1px solid var(--rule-d)}
+  .sent .cap{color:var(--soft)}
+  .sent h3{font-weight:300;font-size:clamp(30px,3.4vw,42px);letter-spacing:-.045em}
+  .sent p{margin:0;color:#A6A6AD;font-weight:300;max-width:42ch}
+  footer{background:var(--night);color:#8C8C93;border-top:1px solid var(--rule-d);padding:72px 0 32px;font-size:14px;font-weight:300}
+  .foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+  @media (max-width:800px){.foot{grid-template-columns:1fr 1fr}}
+  .foot .logo{color:var(--bone);margin-bottom:16px}
+  .foot p{margin:0;max-width:30ch}
+  .foot h4{margin:0 0 14px;color:var(--soft);font-weight:400}
+  .foot ul{list-style:none;margin:0;padding:0}
+  .foot li{padding:4px 0}
+  .foot a:hover{color:var(--bone)}
+  .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:64px;padding-top:24px;border-top:1px solid var(--rule-d);color:#6E6E75}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  @media print{
+    .bar,.mnav,.contact,footer,.no-print{display:none!important}
+    body{background:#fff;color:#111}
+    .pagehead{background:#fff;color:#111;padding:0 0 24px}
+    .pagehead .sub,.lede,.note,.checks-page li{color:#333}
+    section{padding:12px 0}
+    a{text-decoration:none}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "AI workflow and agent rescue",
+      "serviceType": "AI workflow and agent rescue",
+      "provider": {
+        "@type": "Organization",
+        "name": "WGY Labs",
+        "url": "https://wgylabs.com"
+      },
+      "url": "https://wgylabs.com/ai-agent-rescue",
+      "description": "Rescue AI workflows and agents that fail silently in production. We fix the flow, add traces, and watch it after launch.",
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do we need to rebuild the agent from scratch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. We keep what works, fix the failing steps, and add the watching that was missing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if we no longer have the original builder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is a common starting point. We work from the live system, logs, and a sample of failed runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will you watch it after the sprint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you want the monthly retainer. Daily checks, alerts, and fixes when models or APIs change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should we send for the free diagnostic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A URL, the stack, or a short note on the failing flow. We reply with a 5-minute Loom on what we would inspect first."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zqv5rsxujx");
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header class="bar" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
+    <nav class="main" aria-label="Main">
+      <details class="dd">
+        <summary>Services</summary>
+        <div class="dd-menu">
+          <a href="/services"><b>All services</b><span>Rescue, evaluation, readiness and cost</span></a>
+          <a href="/ai-agent-rescue"><b>AI agent rescue</b><span>Fix failing AI and watch it live</span></a>
+          <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+          <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+          <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+        </div>
+      </details>
+      <a href="/teardowns">Teardowns</a>
+      <a href="/checklist">Checklist</a>
+      <a href="/case-studies">Case studies</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#about">About</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn" href="#contact"><span class="bl">Free teardown</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+    <div class="wrap">
+      <p class="cap">Services</p>
+      <a href="/ai-agent-rescue"><b>AI agent rescue</b><span>Fix failing AI and watch it live</span></a>
+      <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+      <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+      <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+      <div class="mnav-links">
+        <a href="/teardowns">Teardowns</a>
+        <a href="/checklist">Checklist</a>
+        <a href="/case-studies">Case studies</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#about">About</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="pagehead">
+    <div class="wrap">
+      <p class="cap">Rescue and monitoring</p>
+      <h1>Your Agency Built an AI Agent. Now It Fails Silently in Production. We Fix &amp; Instrument It.</h1>
+      <p class="sub">We find the quiet failures, repair the workflow, and put alerts in place so the next break does not wait for a customer to notice.</p>
+      <div class="ctas"><a class="btn" href="#contact">Send Your Failing Flow for a 5-Min Diagnostic <span class="ar" aria-hidden="true"></span></a><a class="link" href="/?intent=call#contact">Book a 15-min scoping call <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">01</span><span>Sound familiar?</span></p>
+      <div class="two reveal">
+        <h2>The daily version of this problem. <span>In the words teams actually use.</span></h2>
+        <p class="lede">If two of these are true, the free teardown is the fastest way to see whether a 2-week sprint is the right next step.</p>
+      </div>
+      <ul class="fails reveal">
+        <li><span class="cap">Silence</span><h3>The agent stopped, and nobody was told</h3><p>A webhook failed, a tool timed out, or a prompt started returning empty answers. Customers felt it first.</p></li>
+        <li><span class="cap">Handover</span><h3>The agency left, and the notes left with them</h3><p>The workflow still runs, sometimes. Nobody on the team can say what happens when a step fails.</p></li>
+        <li><span class="cap">Trust</span><h3>You still check the agent by hand</h3><p>The automation is there, but someone still opens the inbox, the CRM, or the logs to see if it actually ran.</p></li>
+        <li><span class="cap">Blame</span><h3>Support hears about failures before engineering</h3><p>Tickets mention wrong answers or missing updates. There is no trace of what the agent did.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">02</span><span>Before and after</span></p>
+      <div class="two reveal">
+        <h2>A plain-English example. <span>Illustrative, not a client result.</span></h2>
+        <p class="lede">This scenario is an illustrative example. It shows the kind of change the sprint is built to make. It is not a real client case study.</p>
+      </div>
+      <div class="compare reveal">
+        <div>
+          <span class="cap">Before</span>
+          <p>An agency built an order-update agent. One night a courier API changes a field name. The agent keeps running, writes blank tracking notes, and sends no alert. The founder finds out from an angry customer two days later.</p>
+          <span class="end">The failure stays invisible.</span>
+        </div>
+        <div>
+          <span class="cap">After</span>
+          <p>We repair the mapping, add a check that the tracking note is actually filled, log each tool call, and alert a human if the check fails. The founder is no longer the monitoring system.</p>
+          <span class="end">The break is visible the same hour.</span>
+        </div>
+      </div>
+      <p class="note cap">Illustrative example · not a client result</p>
+    </div>
+  </section>
+
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">03</span><span>Deliverables</span></p>
+      <div class="two reveal">
+        <h2>What you get. <span>And how the work runs.</span></h2>
+        <p class="lede">Small and medium businesses that already had AI workflows or agents built by freelancers or agencies, but they are breaking silently.</p>
+      </div>
+      <div class="offer-grid reveal">
+        <div>
+          <span class="cap">Who it’s for</span>
+          <p>Small and medium businesses that already had AI workflows or agents built by freelancers or agencies, but they are breaking silently.</p>
+        </div>
+        <div>
+          <span class="cap">What you get</span>
+          <ul>
+              <li>Diagnosis and repair of the failing workflows and agents</li>
+              <li>Automated checks that score whether the AI still does the right thing</li>
+              <li>Trace logs of each step and tool call</li>
+              <li>Live monitoring and alerts, so a silent failure stops hurting customers or corrupting data</li>
+          </ul>
+        </div>
+        <div>
+          <span class="cap">Engagement</span>
+          <p>A 2-week fixed-fee Rescue and Setup Sprint, then an optional monthly monitoring retainer.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">04</span><span>Technical stack</span></p>
+      <div class="two reveal">
+        <h2>Built in your accounts. <span>With tools your team already knows.</span></h2>
+        <p class="lede">We use the stack you already run where we can. Nothing has to live on our private infrastructure unless you ask for it.</p>
+      </div>
+      <ul class="chips reveal">
+        <li>Agent traces</li>
+        <li>Tool-call logs</li>
+        <li>Eval checks</li>
+        <li>Alerting</li>
+        <li>n8n</li>
+        <li>Make</li>
+        <li>Custom APIs</li>
+        <li>OpenAI</li>
+        <li>Anthropic</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="light-sec">
+    <div class="wrap">
+      <p class="label cap"><span class="n">05</span><span>Questions</span></p>
+      <h2 class="reveal">Questions teams ask about this offer.</h2>
+      <div class="faq reveal">
+        <details><summary>Do we need to rebuild the agent from scratch?</summary><p>Usually not. We keep what works, fix the failing steps, and add the watching that was missing.</p></details>
+        <details><summary>What if we no longer have the original builder?</summary><p>That is a common starting point. We work from the live system, logs, and a sample of failed runs.</p></details>
+        <details><summary>Will you watch it after the sprint?</summary><p>Yes, if you want the monthly retainer. Daily checks, alerts, and fixes when models or APIs change.</p></details>
+        <details><summary>What should we send for the free diagnostic?</summary><p>A URL, the stack, or a short note on the failing flow. We reply with a 5-minute Loom on what we would inspect first.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div class="wrap grid">
+      <div class="reveal">
+        <p class="cap">Free 5-minute Loom AI teardown</p>
+        <h2>Send the URL. <span>We’ll show you the first gap.</span></h2>
+        <p class="lede">Three fields. No call required to start. Prefer to talk? Book a 15-minute scoping call instead.</p>
+        <ul class="call-list">
+          <li><span>01</span>You’ll hear from Kat, the founder</li>
+          <li><span>02</span>A 5-minute Loom on what we would check first</li>
+          <li><span>03</span>We reply within one business day</li>
+        </ul>
+      </div>
+      <div>
+      <form class="book teardown" id="teardown" data-cta="Send Your Failing Flow for a 5-Min Diagnostic" novalidate>
+        <input type="hidden" name="intent" value="teardown">
+        <div class="field"><label for="t-email">Work email</label><input id="t-email" name="email" type="email" autocomplete="email" maxlength="200" required><p class="ferr" data-err="email"></p></div>
+        <div class="field"><label for="t-store">URL / stack or monthly LLM spend range</label><input id="t-store" name="store" type="text" maxlength="300" placeholder="yourcompany.com, OpenAI + Pinecone, or $8k/mo" required><p class="ferr" data-err="store"></p></div>
+        <div class="field"><label for="t-priority">Top priority</label>
+          <select id="t-priority" name="priority" required>
+            <option value="">Choose one</option>
+              <option>Cut LLM bill</option>
+              <option>Add CI eval gate</option>
+              <option selected>Rescue failing agent</option>
+              <option>Compliance readiness</option>
+          </select><p class="ferr" data-err="priority"></p></div>
+        <div class="hp" aria-hidden="true"><label for="t-company">Company</label><input id="t-company" name="company" tabindex="-1" autocomplete="off"></div>
+        <div class="turnstile" aria-label="Spam check"></div>
+        <p class="form-note preview-note" hidden>This preview cannot send the form, because the booking service is not running here. Email hello@wgylabs.com, or use the live site.</p>
+        <p class="err" role="alert"></p>
+        <button class="btn" type="submit"><span class="bl">Send Your Failing Flow for a 5-Min Diagnostic</span> <span class="ar" aria-hidden="true"></span></button>
+        <p class="form-note"><a class="link" href="/?intent=call#contact">Book a 15-min scoping call <span aria-hidden="true">→</span></a></p>
+      </form>
+      <div class="sent" hidden tabindex="-1">
+        <p class="cap">Request received</p>
+        <h3>Thanks, we’ve got it.</h3>
+        <p>We’ll email you within one business day with a 5-minute Loom teardown, or a note if we need one more detail first.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
+        <p>AI evaluation, reliability, cost and technical readiness. We’ve got your back.</p>
+      </div>
+      <div><h4 class="cap">Offers</h4><ul><li><a href="/ai-agent-rescue">Agent rescue</a></li><li><a href="/ai-evaluation-qa">Evaluation and QA</a></li><li><a href="/ai-compliance-readiness">Compliance readiness</a></li><li><a href="/ai-cost-optimization">Cost optimization</a></li><li><a href="/teardowns">Public teardowns</a></li><li><a href="/checklist">12-point checklist</a></li></ul></div>
+      <div><h4 class="cap">Company</h4><ul><li><a href="/#about">About</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/services">Services</a></li><li><a href="https://www.linkedin.com/in/kat-fedorova/" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/KatyaFedorova" rel="noopener noreferrer">GitHub</a></li></ul></div>
+      <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="#contact">Free teardown</a></li><li><a href="/?intent=call#contact">15-min scoping call</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 WGY Labs</span><span>Working with clients worldwide</span><span>We use Microsoft Clarity to understand how the site is used.</span></div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var h=document.getElementById('hdr'),light=document.querySelectorAll('.light-sec'),meta=document.querySelector('meta[name=theme-color]');
+    function upd(){
+      var y=72,isLight=false;
+      light.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)isLight=true;});
+      var contact=document.getElementById('contact'),foot=document.querySelector('footer');
+      if(contact&&contact.getBoundingClientRect().top<88)isLight=false;
+      if(foot){var fr=foot.getBoundingClientRect();if(fr.top<=y&&fr.bottom>y)isLight=false;}
+      h.classList.toggle('light',isLight);
+      h.classList.toggle('solid',!isLight&&scrollY>40);
+      if(meta)meta.content=isLight?'#FFFFFF':'#0A0A0B';
+    }
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+    var dd=document.querySelector('.dd');if(dd){
+      dd.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dd.removeAttribute('open');});});
+      document.addEventListener('click',function(e){if(!dd.contains(e.target))dd.removeAttribute('open');});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape')dd.removeAttribute('open');});
+    }
+  })();
+</script>
+<script>
+  (function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('mnav'),h=document.getElementById('hdr');if(!b||!m)return;
+    function set(open){b.setAttribute('aria-expanded',open);m.hidden=!open;h.classList.toggle('open',open);}
+    b.addEventListener('click',function(){set(m.hidden);});
+    m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});
+    window.matchMedia('(min-width:861px)').addEventListener('change',function(e){if(e.matches)set(false);});})();
+</script>
+<script>
+  (function(){var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e);});})();
+</script>
+<script>
+  (function(){
+    var forms=[].slice.call(document.querySelectorAll('form.teardown'));
+    if(!forms.length)return;
+    var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var PRIORITIES=["Cut LLM bill","Add CI eval gate","Rescue failing agent","Compliance readiness"];
+    function url(v){v=v.trim();if(!v)return'';return/^https?:\/\//i.test(v)?v:'https://'+v;}
+    function okUrl(v){try{var u=new URL(v);return(u.protocol==='https:'||u.protocol==='http:')&&/\.[a-z]{2,}$/i.test(u.hostname);}catch(e){return false;}}
+    function looksLikeUrl(v){return /^(https?:\/\/|www\.)/i.test(v)||/^[a-z0-9.-]+\.[a-z]{2,}([/:?#].*)?$/i.test(v);}
+    forms.forEach(function(f){
+      var err=f.querySelector('.err'),btn=f.querySelector('button[type=submit]'),bl=btn.querySelector('.bl'),done=f.parentNode.querySelector('.sent');
+      var preview=f.querySelector('.preview-note'),turnstileId=null,bookingReady=false,box=f.querySelector('.turnstile');
+      function show(name,msg){var el=f.elements[name];var ferr=f.querySelector('[data-err="'+name+'"]');if(ferr)ferr.textContent=msg;if(el){if(msg)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}}
+      function check(name){
+        if(name==='email'){var v=f.email.value.trim();var m=!v?'Please enter your work email.':!EMAIL.test(v)?'Please enter a valid email, like name@yourcompany.com.':'';show('email',m);return m;}
+        if(name==='store'){var raw=f.store.value.trim();var m='';if(!raw)m='Please enter a URL, stack, or monthly LLM spend range.';else if(raw.length>300)m='Please keep this under 300 characters.';else if(looksLikeUrl(raw)&&!okUrl(url(raw)))m='Please enter a valid website, like yourcompany.com.';show('store',m);return m;}
+        if(name==='priority'){var m=PRIORITIES.indexOf(f.priority.value)>=0?'':'Please choose your top priority.';show('priority',m);return m;}
+        return '';
+      }
+      ['email','store','priority'].forEach(function(k){
+        f.elements[k].addEventListener('blur',function(){check(k);});f.elements[k].addEventListener('change',function(){check(k);});
+      });
+      function showPreviewFallback(){bookingReady=false;if(preview)preview.hidden=false;}
+      function loadTurnstile(siteKey){
+        return new Promise(function(resolve,reject){
+          function render(){if(!window.turnstile){reject();return;}turnstileId=window.turnstile.render(box,{sitekey:siteKey,theme:'dark'});bookingReady=true;resolve();}
+          if(window.turnstile){render();return;}
+          var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=render;s.onerror=reject;document.head.appendChild(s);
+        });
+      }
+      fetch('/api/book').then(function(r){return r.json();}).then(function(j){
+        if(j&&j.turnstile&&j.siteKey)return loadTurnstile(j.siteKey);
+        showPreviewFallback();
+      }).catch(showPreviewFallback);
+      f.addEventListener('submit',function(e){e.preventDefault();err.textContent='';
+        var first=null;['email','store','priority'].forEach(function(k){if(check(k)&&!first)first=k;});
+        if(first){f.elements[first].focus();return;}
+        if(!bookingReady){showPreviewFallback();err.textContent='This preview cannot send the form. Email hello@wgylabs.com, or use the live site.';return;}
+        var turnstileToken=window.turnstile&&turnstileId!=null?window.turnstile.getResponse(turnstileId):'';
+        if(!turnstileToken){err.textContent='Please complete the spam check.';return;}
+        var raw=f.store.value.trim();
+        var data={intent:'teardown',email:f.email.value.trim(),store:looksLikeUrl(raw)?url(raw):raw,priority:f.priority.value,company:f.company.value,'cf-turnstile-response':turnstileToken};
+        btn.disabled=true;bl.textContent='Sending…';
+        fetch('/api/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)})
+          .then(function(r){return r.json().catch(function(){return{ok:false};}).then(function(j){return{status:r.status,j:j};});})
+          .then(function(res){
+            if(res.j.ok){f.hidden=true;if(done){done.hidden=false;done.focus();}return;}
+            if(res.status===429){err.textContent='Please wait a few minutes and try again, or email hello@wgylabs.com.';return;}
+            if(res.j.error==='turnstile_failed'){err.textContent='The spam check expired. Please try again.';if(window.turnstile&&turnstileId!=null)window.turnstile.reset(turnstileId);return;}
+            if(res.j.errors){Object.keys(res.j.errors).forEach(function(k){show(k,res.j.errors[k]);});}
+            else throw new Error('send');
+          })
+          .catch(function(){err.textContent='Sorry, your request didn’t go through. Please try again, or email hello@wgylabs.com.';})
+          .then(function(){if(bookingReady)btn.disabled=false;bl.textContent=f.getAttribute('data-cta')||'Request a free teardown';});
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

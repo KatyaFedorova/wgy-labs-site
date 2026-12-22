@@ -74,10 +74,10 @@
   .mnav a span{display:block;color:var(--soft);font-size:14px;font-weight:300}
   .mnav-links{margin-top:18px}
   .mnav-links a{font-size:20px;font-weight:300;letter-spacing:-.02em}
-  @media (max-width:1000px){nav.main{gap:24px}}
-  @media (max-width:720px){nav.main{display:none}.menu-btn{display:inline-flex}}
-  @media (min-width:721px){.mnav{display:none!important}}
-  @media (max-width:400px){.bar .btn .bl{display:none}.bar .btn::after{content:"Call"}}
+  @media (max-width:1100px){nav.main{gap:18px}}
+  @media (max-width:860px){nav.main{display:none}.menu-btn{display:inline-flex}}
+  @media (min-width:861px){.mnav{display:none!important}}
+  @media (max-width:400px){.bar .btn .bl{display:none}.bar .btn::after{content:"Ask"}}
 
   /* ===== buttons ===== */
   .btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:18px;height:54px;padding:0 26px 0 30px;border-radius:2px;cursor:pointer;
@@ -407,12 +407,11 @@
   .about p.body{margin:28px 0 0;color:var(--mute);font-weight:300;font-size:17px;max-width:46ch}
   .founder{display:flex;gap:20px;align-items:center;margin-top:32px;padding-top:22px;border-top:1px solid var(--rule)}
   .avatar{flex:none;width:56px;height:56px;border-radius:50%;background:var(--night);color:var(--bone);display:grid;place-items:center;font-weight:300;font-size:22px}
+  .avatar-photo{flex:none;width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center 20%;background:var(--night-2)}
   .founder b{display:block;font-weight:400}
   .founder span{color:var(--mute);font-weight:300;font-size:15px}
   .founder-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px}
-  .founder-links a,.founder-links .slot{font-family:"Geist Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid currentColor;padding-bottom:2px}
-  .founder-links .slot{border-bottom-style:dashed;opacity:.8}
-  .photo-slot{border:1px dashed rgba(244,244,245,.35)}
+  .founder-links a{font-family:"Geist Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid currentColor;padding-bottom:2px}
   .standards{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);counter-reset:st}
   .standards li{counter-increment:st;display:grid;grid-template-columns:48px 1fr;gap:6px 16px;padding:15px 0;border-bottom:1px solid var(--rule)}
   .standards li::before{content:"0" counter(st);grid-row:span 2;font-family:"Geist Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--soft);padding-top:5px}
@@ -636,18 +635,22 @@
   .wf-cta .cap{color:var(--mute)}
   @media (max-width:900px){.wf-grid{grid-template-columns:1fr}.wf,.wf+.wf{padding:28px 0;border-left:0}.wf+.wf{border-top:1px solid var(--rule)}.wf>p{min-height:0}}
   @media (prefers-reduced-motion:reduce){.wf-steps li,.wf-steps .d{transition:none}}
-  .get-strip{padding:36px 0;background:var(--paper);border-bottom:1px solid var(--rule)}
-  .offer-h{margin:0 0 18px;color:var(--mute)}
-  .offer-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-  .offer-list li{display:flex;align-items:flex-start;gap:18px}
-  .offer-list a{display:flex;align-items:flex-start;gap:18px;width:100%}
-  .offer-list .n{flex:none;font-weight:300;font-size:44px;line-height:.9;letter-spacing:-.05em;color:var(--soft)}
+  .get-strip{padding:56px 0;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .offer-h{margin:0 0 8px;color:var(--mute)}
+  .symptom-h{margin:0 0 28px;font-weight:300;font-size:clamp(28px,3.2vw,42px);letter-spacing:-.045em;line-height:1.1}
+  .symptom-h span{color:var(--soft)}
+  .offer-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+  .offer-list li{border-bottom:1px solid var(--rule)}
+  .offer-list a{display:flex;flex-direction:column;gap:10px;width:100%;padding:24px 24px 24px 0;min-height:100%}
+  .offer-list li+li a{padding-left:24px;border-left:1px solid var(--rule)}
+  .offer-list .n{flex:none;font-weight:300;font-size:28px;line-height:.9;letter-spacing:-.05em;color:var(--soft)}
   .offer-list .cap{display:block;color:var(--soft)}
-  .offer-list h3{margin:6px 0 8px;font-weight:400;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.025em;line-height:1.25}
+  .offer-list h3{margin:0;font-weight:400;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.025em;line-height:1.3}
   .offer-list b{font-family:"Geist Mono",monospace;font-weight:400;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-  @media (max-width:1000px){.offer-list{grid-template-columns:1fr 1fr;gap:28px}}
-  @media (max-width:640px){.offer-list{grid-template-columns:1fr;gap:22px}}
+  @media (max-width:1000px){.offer-list{grid-template-columns:1fr 1fr}.offer-list li:nth-child(3) a{padding-left:0;border-left:0}.offer-list li:nth-child(odd) a{padding-left:0;border-left:0}}
+  @media (max-width:640px){.offer-list{grid-template-columns:1fr}.offer-list a,.offer-list li+li a{padding:22px 0;border-left:0}}
   .get-strip+.light-sec{border-top:0}
+  .call-toggle{margin-top:18px}
   .get-link{margin-top:24px;color:var(--ink)}
   .offer-block{padding:56px 0 8px;border-top:1px solid var(--ink)}
   .offer-block:first-of-type{margin-top:44px}
@@ -693,29 +696,33 @@
         <summary>Services</summary>
         <div class="dd-menu">
           <a href="/services"><b>All services</b><span>Rescue, evaluation, readiness and cost</span></a>
-          <a href="/services#rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
-          <a href="/services#eval"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
-          <a href="/services#compliance"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
-          <a href="/services#cost"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+          <a href="/ai-agent-rescue"><b>AI agent rescue</b><span>Fix failing AI and watch it live</span></a>
+          <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+          <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+          <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
         </div>
       </details>
+      <a href="/teardowns">Teardowns</a>
+      <a href="/checklist">Checklist</a>
       <a href="/case-studies">Case studies</a>
       <a href="#pricing">Pricing</a>
       <a href="#about">About</a>
     </nav>
     <div class="bar-actions">
-      <a class="btn" href="#contact"><span class="bl">Book a call</span></a>
+      <a class="btn" href="#contact"><span class="bl">Free teardown</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
     <div class="wrap">
       <p class="cap">Services</p>
-      <a href="/services#rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
-      <a href="/services#eval"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
-      <a href="/services#compliance"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
-      <a href="/services#cost"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
+      <a href="/ai-agent-rescue"><b>AI agent rescue</b><span>Fix failing AI and watch it live</span></a>
+      <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+      <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+      <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
       <div class="mnav-links">
+        <a href="/teardowns">Teardowns</a>
+        <a href="/checklist">Checklist</a>
         <a href="/case-studies">Case studies</a>
         <a href="#pricing">Pricing</a>
         <a href="#about">About</a>
@@ -730,20 +737,20 @@
     <p class="cap now" aria-label="AI agent at work on your systems"><span aria-hidden="true">AI agent at work · <span class="task" id="task">Flagging a silent failure</span><i class="cur"></i></span></p>
     <h1>AI that doesn’t break silently. <span>Reliability and cost control.</span></h1>
     <p class="sub">Production AI that stays reliable, cheaper to run, and ready for review. We rescue failing workflows, evaluate agents before they ship, and watch them after launch.</p>
-    <div class="ctas"><a class="btn" href="#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><a class="link loom-cta" href="#contact">Free 5-minute Loom teardown <span aria-hidden="true">→</span></a></div>
+    <div class="ctas"><a class="btn" href="#contact">Request a free 5-min Loom teardown <span class="ar" aria-hidden="true"></span></a><a class="link call-cta" href="#contact">Book a 15-min scoping call <span aria-hidden="true">→</span></a></div>
     <span class="scroll" aria-hidden="true"></span>
   </div>
 
-  <section id="offer" class="get-strip light-sec" aria-label="What we offer">
+  <section id="symptoms" class="get-strip light-sec" aria-label="Which problem sounds like you?">
     <div class="wrap">
-      <p class="cap offer-h">Four ways we help</p>
+      <p class="cap offer-h">Start here</p>
+      <h2 class="symptom-h">Which problem sounds like you? <span>Pick the closest one.</span></h2>
       <ol class="offer-list">
-        <li><a href="#rescue"><span class="n">1</span><div><span class="cap">Rescue</span><h3>Fix AI that fails quietly, then watch it</h3><b>2-week sprint</b></div></a></li>
-        <li><a href="#eval"><span class="n">2</span><div><span class="cap">Evaluate</span><h3>Test AI before every prompt or model change</h3><b>2-week sprint</b></div></a></li>
-        <li><a href="#compliance"><span class="n">3</span><div><span class="cap">Ready</span><h3>Prepare systems for auditors, worldwide</h3><b>Technical work</b></div></a></li>
-        <li><a href="#cost"><span class="n">4</span><div><span class="cap">Cost</span><h3>Cut API spend without dropping quality</h3><b>2-week sprint</b></div></a></li>
+        <li><a href="/ai-cost-optimization"><span class="cap">Cost</span><h3>Our OpenAI / Anthropic bill is eating into margins</h3><b>Cost optimization</b></a></li>
+        <li><a href="/ai-evaluation-qa"><span class="cap">Evaluation</span><h3>Our AI features break whenever devs tweak a prompt</h3><b>Eval and QA</b></a></li>
+        <li><a href="/ai-agent-rescue"><span class="cap">Rescue</span><h3>An agency built our AI workflows and they fail silently</h3><b>Agent rescue</b></a></li>
+        <li><a href="/ai-compliance-readiness"><span class="cap">Readiness</span><h3>Enterprise clients or EU/GCC regulators are asking for AI audit proof</h3><b>Compliance readiness</b></a></li>
       </ol>
-      <a class="link get-link" href="#offers">Read each offer <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -752,7 +759,7 @@
       <p class="label cap"><span class="n">01</span><span>Services</span></p>
       <div class="two reveal">
         <h2>Four offers. <span>Pick the one that matches the problem.</span></h2>
-        <p class="lede">Each offer has a clear buyer, a clear deliverable, and a short engagement. Start with a free 30-minute call. We’ll tell you honestly which one fits.</p>
+        <p class="lede">Each offer has a clear buyer, a clear deliverable, and a short engagement. Start with a free 5-minute Loom teardown. We’ll tell you honestly which one fits.</p>
       </div>
 
       <article class="offer-block reveal" id="rescue">
@@ -776,7 +783,7 @@
             <p>A 2-week fixed-fee Rescue and Setup Sprint, then an optional monthly monitoring retainer.</p>
           </div>
         </div>
-        <div class="offer-cta"><a class="btn dark" href="#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Tell us what broke, or what you can no longer trust</span></div>
+        <div class="offer-cta"><a class="btn dark" href="/ai-agent-rescue">Open the rescue offer <span class="ar" aria-hidden="true"></span></a><a class="link loom-cta" href="#contact">Send the failing flow <span aria-hidden="true">→</span></a></div>
       </article>
 
       <article class="offer-block reveal" id="eval">
@@ -800,7 +807,7 @@
             <p>A 2-week fixed-fee Eval Sprint, then an optional monthly maintenance retainer.</p>
           </div>
         </div>
-        <div class="offer-cta"><a class="btn dark" href="#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Bring one AI feature you need to keep stable</span></div>
+        <div class="offer-cta"><a class="btn dark" href="/ai-evaluation-qa">Open the eval offer <span class="ar" aria-hidden="true"></span></a><a class="link loom-cta" href="#contact">Get an eval gap teardown <span aria-hidden="true">→</span></a></div>
       </article>
 
       <article class="offer-block reveal" id="compliance">
@@ -833,7 +840,7 @@
           <div><span class="cap">What this is not</span><p>We do not issue official certifications, and we do not give legal advice. We do the engineering before the auditor arrives.</p></div>
         </div>
         <p class="disclaimer">This offer is technical engineering readiness and implementation. It prepares your systems for auditors. It is not legal advice and it is not an official certification sign-off.</p>
-        <div class="offer-cta"><a class="btn dark" href="#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Tell us which markets and reviews you are preparing for</span></div>
+        <div class="offer-cta"><a class="btn dark" href="/ai-compliance-readiness">Open the readiness offer <span class="ar" aria-hidden="true"></span></a><a class="link loom-cta" href="#contact">Book a technical gap snapshot <span aria-hidden="true">→</span></a></div>
       </article>
 
       <article class="offer-block reveal" id="cost">
@@ -857,7 +864,7 @@
             <p>A 2-week fixed-fee Audit and Optimization Sprint, then an optional ongoing retainer. Savings depend on the current setup. The target range is 30–60% lower API spend, and we only ship a change after the quality check holds.</p>
           </div>
         </div>
-        <div class="offer-cta"><a class="btn dark" href="#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a><span class="cap">Bring last month’s API bill and one live AI feature</span></div>
+        <div class="offer-cta"><a class="btn dark" href="/ai-cost-optimization">Open the cost offer <span class="ar" aria-hidden="true"></span></a><a class="link loom-cta" href="#contact">Request a cost teardown <span aria-hidden="true">→</span></a></div>
       </article>
     </div>
   </section>
@@ -881,7 +888,7 @@
         <p class="lede">One path for every offer. Start small, prove the change, then keep it from failing quietly.</p>
       </div>
       <ol class="steps reveal">
-        <li><span class="n cap">01</span><div><h3>Send one broken workflow, or book a call</h3><p>Share one failing workflow or API setup. We can start with a free 5-minute Loom teardown, or a 30-minute call if you already know the offer you need.</p><span class="f cap">Free first step</span></div></li>
+        <li><span class="n cap">01</span><div><h3>Send three fields, or book a call</h3><p>Share a URL, stack, or spend range for a free 5-minute Loom teardown, or book a 15-minute scoping call if you already know the offer you need.</p><span class="f cap">Free first step</span></div></li>
         <li><span class="n cap">02</span><div><h3>Run a 2-week sprint</h3><p>We diagnose the problem, put the fix, tests, cost changes or audit evidence in place, and prove quality before anything ships. Everything lives in your accounts.</p><span class="f cap">Fixed-fee sprint</span></div></li>
         <li><span class="n cap">03</span><div><h3>Keep watch, if you want us to</h3><p>Optional monthly monitoring: alerts when something stops or drifts, fixes when models or APIs change, and a short note on what happened.</p><span class="f cap">Optional retainer</span></div></li>
       </ol>
@@ -918,7 +925,7 @@
           <ul><li>Test against real cases</li><li>Find silent failures and wrong answers</li><li>A ranked fix list</li></ul>
         </div>
       </div>
-      <div class="offer reveal"><b>A low-risk start</b><p>Send one broken workflow for a free Loom teardown, or book a 30-minute call. If a sprint is the right next step, we scope it before any paid work begins.</p></div>
+      <div class="offer reveal"><b>A low-risk start</b><p>Send three fields for a free Loom teardown, or book a 15-minute scoping call. If a sprint is the right next step, we scope it before any paid work begins.</p></div>
       <div class="pnotes cap"><span>Monitor and grow remains $2,000 / month when you also want a new automation each month</span><span>All prices in USD, excluding your own software subscriptions</span></div>
     </div>
   </section>
@@ -929,13 +936,11 @@
         <p class="label cap"><span class="n">05</span><span>About</span></p>
         <h2>Reliability first, <span>not hype.</span></h2>
         <p class="body">We started WGY Labs to fix the part of AI most providers skip: making sure it keeps working, stays safe, and does not quietly get more expensive after launch.</p>
-        <p class="body">Kat leads the work. Public evaluation projects sit on GitHub, including graded LLM evals and a staging-to-production prompt gate.</p>
-        <div class="founder"><span class="avatar photo-slot" role="img" aria-label="Founder photo placeholder">K</span><div><b>Kat, founder</b><span>Seven years building software, three years in business operations. Photo slot ready for a headshot.</span></div></div>
+        <p class="body">Kat leads the work. Her public profile and code live on LinkedIn and GitHub.</p>
+        <div class="founder"><img class="avatar-photo" src="/assets/kat.jpg" alt="Kat, founder of WGY Labs" width="112" height="112"><div><b>Kat, founder</b><span>Seven years building software, three years in business operations.</span></div></div>
         <div class="founder-links">
+          <a href="https://www.linkedin.com/in/kat-fedorova/" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://github.com/KatyaFedorova" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/KatyaFedorova/arnolds-coach-rag" rel="noopener noreferrer">arnolds-coach-rag</a>
-          <a href="https://github.com/KatyaFedorova/business-idea-evaluator" rel="noopener noreferrer">business-idea-evaluator</a>
-          <span class="slot">LinkedIn · link to add</span>
         </div>
       </div>
       <ul class="standards reveal">
@@ -953,7 +958,7 @@
       <h2 class="reveal">Questions teams ask us.</h2>
       <div class="faq reveal">
         <details><summary>Who is this for?</summary><p>Teams whose AI is failing quietly, shipping without proper tests, heading into an audit, or spending too much on model APIs. The Easi Breezi case study is proof of the same reliability work.</p></details>
-        <details><summary>What is the free Loom teardown?</summary><p>Send one broken workflow or API setup. We record a 5-minute Loom on what is failing and what we would check first. It is a first look, not the paid sprint.</p></details>
+        <details><summary>What is the free Loom teardown?</summary><p>Send your work email, a URL or stack or spend range, and your top priority. We record a 5-minute Loom on what we would check first. It is a first look, not the paid sprint.</p></details>
         <details><summary>Is the compliance offer legal advice or a certificate?</summary><p>No. We do the technical engineering: tests, logs, guardrails, human review and risk notes. Your lawyers and auditors own the legal opinion and any official certification.</p></details>
         <details><summary>What is a 2-week sprint?</summary><p>A fixed-fee piece of work with a clear start and finish. We diagnose, put the checks or cost changes in place, and hand over what we built. After that you can add a monthly retainer if you want us to keep watching it.</p></details>
         <details><summary>We already have automations. Why does it still feel like we’re doing everything?</summary><p>Because most setups automate the steps but not the watching. Someone still has to notice when a flow stops, remember the edge cases and fix things when apps change. We take over that part too, so the work actually leaves your plate.</p></details>
@@ -970,16 +975,40 @@
   <div class="wrap grid">
     <div class="reveal">
       <h2>Tell us what your AI <span>needs next.</span></h2>
-      <p class="lede">Book a free 30-minute call, or send one broken workflow for a free 5-minute Loom teardown. We’ll tell you honestly whether you need a rescue, proper testing, audit readiness, or a cost cut. The in-depth review happens in the paid sprint.</p>
+      <p class="lede">Send three fields for a free 5-minute Loom teardown. We’ll tell you honestly whether you need a rescue, proper testing, audit readiness, or a cost cut. Prefer to talk? Book a 15-minute scoping call.</p>
       <ul class="call-list">
-        <li><span>01</span>You’ll talk to Kat, the founder, not a sales rep</li>
-        <li><span>02</span>Answer four quick questions so we can prepare</li>
+        <li><span>01</span>You’ll hear from Kat, the founder, not a sales rep</li>
+        <li><span>02</span>Three fields for the teardown, or a short call form</li>
         <li><span>03</span>We reply within one business day</li>
         <li><span>04</span>No obligation, no sales pressure</li>
       </ul>
     </div>
     <div>
-      <form class="book" id="book" novalidate>
+      <form class="book teardown" id="teardown" data-cta="Request a free 5-min Loom teardown" novalidate>
+        <input type="hidden" name="intent" value="teardown">
+        <div class="field"><label for="t-email">Work email</label><input id="t-email" name="email" type="email" autocomplete="email" maxlength="200" required><p class="ferr" data-err="email"></p></div>
+        <div class="field"><label for="t-store">URL / stack or monthly LLM spend range</label><input id="t-store" name="store" type="text" maxlength="300" placeholder="yourcompany.com, OpenAI + Pinecone, or $8k/mo" required><p class="ferr" data-err="store"></p></div>
+        <div class="field"><label for="t-priority">Top priority</label>
+          <select id="t-priority" name="priority" required>
+            <option value="">Choose one</option>
+            <option>Cut LLM bill</option>
+            <option>Add CI eval gate</option>
+            <option>Rescue failing agent</option>
+            <option>Compliance readiness</option>
+          </select><p class="ferr" data-err="priority"></p></div>
+        <div class="hp" aria-hidden="true"><label for="t-company">Company</label><input id="t-company" name="company" tabindex="-1" autocomplete="off"></div>
+        <div class="turnstile" id="turnstile-teardown" aria-label="Spam check"></div>
+        <p class="form-note preview-note" id="teardown-preview" hidden>This preview cannot send the form, because the booking service is not running here. Email hello@wgylabs.com, or use the live site.</p>
+        <p class="err" id="t-err" role="alert"></p>
+        <button class="btn" type="submit" id="t-submit"><span class="bl">Request a free 5-min Loom teardown</span> <span class="ar" aria-hidden="true"></span></button>
+        <p class="form-note call-toggle"><a class="link call-cta" href="#contact">Book a 15-min scoping call <span aria-hidden="true">→</span></a></p>
+      </form>
+      <div class="sent" id="teardown-sent" hidden tabindex="-1">
+        <p class="cap">Request received</p>
+        <h3>Thanks, we’ve got it.</h3>
+        <p>We’ll email you within one business day with a 5-minute Loom teardown, or a note if we need one more detail first.</p>
+      </div>
+      <form class="book" id="book" hidden novalidate>
         <div class="f2">
           <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required aria-describedby="e-name"><p class="ferr" id="e-name"></p></div>
           <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="e-email"><p class="ferr" id="e-email"></p></div>
@@ -1008,12 +1037,13 @@
         <div class="turnstile" id="turnstile" aria-label="Spam check"></div>
         <p class="form-note" id="book-preview" hidden>This preview cannot send the form, because the booking service is not running here. Email hello@wgylabs.com, or use the live site.</p>
         <p class="err" id="f-err" role="alert"></p>
-        <button class="btn" type="submit" id="f-submit"><span class="bl">Request a free intro call</span> <span class="ar" aria-hidden="true"></span></button>
+        <button class="btn" type="submit" id="f-submit"><span class="bl">Request a 15-min scoping call</span> <span class="ar" aria-hidden="true"></span></button>
+        <p class="form-note call-toggle"><a class="link loom-cta" href="#contact">Back to the 5-min Loom teardown <span aria-hidden="true">→</span></a></p>
       </form>
       <div class="sent" id="book-sent" hidden tabindex="-1">
         <p class="cap">Request received</p>
         <h3>Thanks, we’ve got it.</h3>
-        <p>We’ll email you within one business day to set a time for your free 30-minute call.</p>
+        <p>We’ll email you within one business day to set a time for your free 15-minute scoping call.</p>
       </div>
     </div>
   </div>
@@ -1026,9 +1056,9 @@
         <a class="logo" href="#" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
         <p>AI evaluation, reliability, cost and technical readiness. We’ve got your back.</p>
       </div>
-      <div><h4 class="cap">Services</h4><ul><li><a href="/services#rescue">Rescue</a></li><li><a href="/services#eval">Evaluation</a></li><li><a href="/services#compliance">Readiness</a></li><li><a href="/services#cost">Cost</a></li></ul></div>
-      <div><h4 class="cap">Company</h4><ul><li><a href="#about">About</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="#process">Process</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="#contact">Book a call</a></li></ul></div>
+      <div><h4 class="cap">Offers</h4><ul><li><a href="/ai-agent-rescue">Agent rescue</a></li><li><a href="/ai-evaluation-qa">Evaluation and QA</a></li><li><a href="/ai-compliance-readiness">Compliance readiness</a></li><li><a href="/ai-cost-optimization">Cost optimization</a></li><li><a href="/teardowns">Public teardowns</a></li><li><a href="/checklist">12-point checklist</a></li></ul></div>
+      <div><h4 class="cap">Company</h4><ul><li><a href="#about">About</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="https://www.linkedin.com/in/kat-fedorova/" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/KatyaFedorova" rel="noopener noreferrer">GitHub</a></li></ul></div>
+      <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="#contact">Free teardown</a></li><li><a class="call-cta" href="#contact">15-min scoping call</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 WGY Labs</span><span>Working with clients worldwide</span><span>We use Microsoft Clarity to understand how the site is used.</span></div>
   </div>
@@ -1063,7 +1093,7 @@
     b.addEventListener('click',function(){set(m.hidden);});
     m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});
-    window.matchMedia('(min-width:721px)').addEventListener('change',function(e){if(e.matches)set(false);});})();
+    window.matchMedia('(min-width:861px)').addEventListener('change',function(e){if(e.matches)set(false);});})();
 </script>
 <script>
   /* reveal on scroll */
@@ -1158,7 +1188,7 @@
       el.addEventListener('input',function(){if(touched[k])check(k);});
     });
     var preview=document.getElementById('book-preview'),turnstileId=null,bookingReady=false;
-    function showPreviewFallback(){bookingReady=false;if(preview)preview.hidden=false;btn.disabled=true;}
+    function showPreviewFallback(){bookingReady=false;if(preview)preview.hidden=false;}
     function loadTurnstile(siteKey){
       return new Promise(function(resolve,reject){
         function render(){if(!window.turnstile){reject();return;}turnstileId=window.turnstile.render('#turnstile',{sitekey:siteKey,theme:'dark'});bookingReady=true;resolve();}
@@ -1188,17 +1218,69 @@
           else throw new Error('send');
         })
         .catch(function(){err.textContent='Sorry, your request didn’t go through. Please try again, or email hello@wgylabs.com.';})
-        .then(function(){if(bookingReady)btn.disabled=false;bl.textContent='Request a free intro call';});
+        .then(function(){if(bookingReady)btn.disabled=false;bl.textContent='Request a 15-min scoping call';});
     });
-    function applyLoom(){
-      var loom=f.querySelector('input[name=need][value="Free Loom teardown"]');
-      if(loom)loom.checked=true;
-      if(!f.message.value)f.message.value='Please send a free 5-minute Loom teardown of this broken workflow or API setup: ';
-      f.message.focus({preventScroll:true});
+  })();
+</script>
+<script>
+  /* 3-field Loom teardown form, plus the secondary 15-min call form */
+  (function(){
+    var teardown=document.getElementById('teardown'),call=document.getElementById('book');
+    var teardownSent=document.getElementById('teardown-sent'),callSent=document.getElementById('book-sent');
+    function showCall(){if(teardown)teardown.hidden=true;if(teardownSent)teardownSent.hidden=true;if(call)call.hidden=false;if(callSent)callSent.hidden=true;if(call)call.scrollIntoView({behavior:'smooth',block:'center'});}
+    function showTeardown(){if(call)call.hidden=true;if(callSent)callSent.hidden=true;if(teardown)teardown.hidden=false;if(teardownSent)teardownSent.hidden=true;}
+    document.querySelectorAll('.call-cta').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();showCall();});});
+    document.querySelectorAll('.loom-cta').forEach(function(a){a.addEventListener('click',function(){setTimeout(showTeardown,20);});});
+    var intent=new URLSearchParams(location.search).get('intent');
+    if(intent==='call')showCall();
+    if(!teardown)return;
+    var err=document.getElementById('t-err'),btn=document.getElementById('t-submit'),bl=btn.querySelector('.bl'),done=teardownSent;
+    var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var PRIORITIES=["Cut LLM bill","Add CI eval gate","Rescue failing agent","Compliance readiness"];
+    function url(v){v=v.trim();if(!v)return'';return/^https?:\/\//i.test(v)?v:'https://'+v;}
+    function okUrl(v){try{var u=new URL(v);return(u.protocol==='https:'||u.protocol==='http:')&&/\.[a-z]{2,}$/i.test(u.hostname);}catch(e){return false;}}
+    function looksLikeUrl(v){return /^(https?:\/\/|www\.)/i.test(v)||/^[a-z0-9.-]+\.[a-z]{2,}([/:?#].*)?$/i.test(v);}
+    function show(name,msg){var el=teardown.elements[name];var ferr=teardown.querySelector('[data-err="'+name+'"]');if(ferr)ferr.textContent=msg;if(el){if(msg)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}}
+    function check(name){
+      if(name==='email'){var v=teardown.email.value.trim();var m=!v?'Please enter your work email.':!EMAIL.test(v)?'Please enter a valid email, like name@yourcompany.com.':'';show('email',m);return m;}
+      if(name==='store'){var raw=teardown.store.value.trim();var m='';if(!raw)m='Please enter a URL, stack, or monthly LLM spend range.';else if(raw.length>300)m='Please keep this under 300 characters.';else if(looksLikeUrl(raw)&&!okUrl(url(raw)))m='Please enter a valid website, like yourcompany.com.';show('store',m);return m;}
+      if(name==='priority'){var m=PRIORITIES.indexOf(teardown.priority.value)>=0?'':'Please choose your top priority.';show('priority',m);return m;}
+      return '';
     }
-    if(new URLSearchParams(location.search).get('intent')==='loom')applyLoom();
-    document.querySelectorAll('.loom-cta').forEach(function(a){
-      a.addEventListener('click',function(){setTimeout(applyLoom,50);});
+    ['email','store','priority'].forEach(function(k){teardown.elements[k].addEventListener('blur',function(){check(k);});teardown.elements[k].addEventListener('change',function(){check(k);});});
+    var preview=document.getElementById('teardown-preview'),turnstileId=null,bookingReady=false;
+    function showPreviewFallback(){bookingReady=false;if(preview)preview.hidden=false;}
+    function loadTurnstile(siteKey){
+      return new Promise(function(resolve,reject){
+        function render(){if(!window.turnstile){reject();return;}turnstileId=window.turnstile.render('#turnstile-teardown',{sitekey:siteKey,theme:'dark'});bookingReady=true;resolve();}
+        if(window.turnstile){render();return;}
+        var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=render;s.onerror=reject;document.head.appendChild(s);
+      });
+    }
+    fetch('/api/book').then(function(r){return r.json();}).then(function(j){
+      if(j&&j.turnstile&&j.siteKey)return loadTurnstile(j.siteKey);
+      showPreviewFallback();
+    }).catch(showPreviewFallback);
+    teardown.addEventListener('submit',function(e){e.preventDefault();err.textContent='';
+      var first=null;['email','store','priority'].forEach(function(k){if(check(k)&&!first)first=k;});
+      if(first){teardown.elements[first].focus();return;}
+      if(!bookingReady){showPreviewFallback();err.textContent='This preview cannot send the form. Email hello@wgylabs.com, or use the live site.';return;}
+      var turnstileToken=window.turnstile&&turnstileId!=null?window.turnstile.getResponse(turnstileId):'';
+      if(!turnstileToken){err.textContent='Please complete the spam check.';return;}
+      var raw=teardown.store.value.trim();
+      var data={intent:'teardown',email:teardown.email.value.trim(),store:looksLikeUrl(raw)?url(raw):raw,priority:teardown.priority.value,company:teardown.company.value,'cf-turnstile-response':turnstileToken};
+      btn.disabled=true;bl.textContent='Sending…';
+      fetch('/api/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json().catch(function(){return{ok:false};}).then(function(j){return{status:r.status,j:j};});})
+        .then(function(res){
+          if(res.j.ok){teardown.hidden=true;done.hidden=false;done.focus();return;}
+          if(res.status===429){err.textContent='Please wait a few minutes and try again, or email hello@wgylabs.com.';return;}
+          if(res.j.error==='turnstile_failed'){err.textContent='The spam check expired. Please try again.';if(window.turnstile&&turnstileId!=null)window.turnstile.reset(turnstileId);return;}
+          if(res.j.errors){Object.keys(res.j.errors).forEach(function(k){show(k,res.j.errors[k]);});}
+          else throw new Error('send');
+        })
+        .catch(function(){err.textContent='Sorry, your request didn’t go through. Please try again, or email hello@wgylabs.com.';})
+        .then(function(){if(bookingReady)btn.disabled=false;bl.textContent='Request a free 5-min Loom teardown';});
     });
   })();
 </script>
