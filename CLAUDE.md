@@ -2,7 +2,7 @@
 
 This repo holds the marketing site for **WGY Labs** (short for "We Got You"), Kat's AI ops automation company. The site is already built: `index.html` is a single self-contained page (HTML + CSS + a little JS, Google Fonts only). Don't redesign it; the design ("Style D", approved 2026-11-19) is approved.
 
-**Pages (2026-11-20):** `index.html` (home), `services.html` (/services: Build/Test/Monitor, health check, how we build each flow, after launch, monitoring table) and `case-studies.html` (/case-studies: full Easi Breezi story + example projects). Each page carries its own copy of the CSS and header/footer; when you change shared styles or the menu, update all three. Deploy all three files together.
+**Pages:** `index.html` (home), `services.html` (/services), `case-studies.html` (/case-studies), plus dedicated offer pages at `/ai-cost-optimization`, `/ai-evaluation-qa`, `/ai-agent-rescue` and `/ai-compliance-readiness`, `/teardowns`, and `/checklist`. Home, services and case studies keep their own CSS copies. The new offer, teardown and checklist pages share `site.css`, `site.js` and `loom-form.js`. When you change shared styles or the menu, update every page. Deploy the HTML files, shared assets, `sitemap.xml` and `robots.txt` together.
 
 ## Hosting and email (live since 2026-11-18)
 - Live site: https://wgylabs.com (and www), served by **Cloudflare Pages** project `wgy-labs-site` in Kat's own Cloudflare account (`6cb7c2713b5f88e2e1fa9cef0ea37d23`). Never use Ash's account.

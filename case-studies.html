@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Easi Breezi case study — WGY Labs</title>
-<meta name="description" content="How WGY Labs helped Easi Breezi, maker of an air-filtering system for bikes and helmets, avoid a planned hire by fixing silent failures and automating its operations.">
+<meta name="description" content="How WGY Labs helped Easi Breezi, maker of an air-filtering system for bikes and helmets, avoid a planned hire by fixing silent failures and automating its operations. Proof of reliability-first work.">
+<link rel="canonical" href="https://wgylabs.com/case-studies">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wgylabs.com/case-studies">
+<meta property="og:title" content="Easi Breezi case study — WGY Labs">
+<meta property="og:description" content="Silent failures fixed, then kept from coming back. About $50k a year saved, and no new hire.">
+<meta property="og:image" content="https://wgylabs.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Easi Breezi case study — WGY Labs">
+<meta name="twitter:description" content="Silent failures fixed, then kept from coming back. About $50k a year saved, and no new hire.">
+<meta name="twitter:image" content="https://wgylabs.com/og-image.png">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230A0A0B%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27500%27 font-size=%2732%27 fill=%27%23F4F4F5%27%3Ew%3C/text%3E%3Cpath d=%27M18 49Q32 55 46 49%27 fill=%27none%27 stroke=%27%23F4F4F5%27 stroke-opacity=%27.6%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +52,7 @@
   .dd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
   .dd summary::-webkit-details-marker{display:none}
   .dd summary::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px)}
-  .dd-menu{position:absolute;top:calc(100% + 22px);left:-24px;width:320px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:2px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);padding:8px 0}
+  .dd-menu{position:absolute;top:calc(100% + 22px);left:-24px;width:360px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:2px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);padding:8px 0}
   .dd-menu a{display:block;padding:14px 24px;border-bottom:1px solid var(--rule)}
   .dd-menu a:last-child{border-bottom:0}
   .dd-menu a:hover{background:#FAFAFB}
@@ -56,7 +66,7 @@
   .menu-btn[aria-expanded=true] .menu-ico{background:transparent}
   .menu-btn[aria-expanded=true] .menu-ico::before{transform:translateY(4px) rotate(45deg)}
   .menu-btn[aria-expanded=true] .menu-ico::after{transform:translateY(-4px) rotate(-45deg)}
-  .mnav{background:var(--night);color:var(--bone);border-top:1px solid var(--rule-d);max-height:calc(100vh - 72px);overflow-y:auto}
+  .mnav{background:var(--night);color:var(--bone);border-top:1px solid var(--rule-d);min-height:calc(100vh - 72px);max-height:calc(100vh - 72px);overflow-y:auto}
   .mnav .wrap{padding-top:16px;padding-bottom:28px}
   .mnav .cap{color:var(--soft);margin:12px 0 6px}
   .mnav a{display:block;padding:14px 0;border-bottom:1px solid var(--rule-d)}
@@ -67,7 +77,7 @@
   @media (max-width:1000px){nav.main{gap:24px}}
   @media (max-width:720px){nav.main{display:none}.menu-btn{display:inline-flex}}
   @media (min-width:721px){.mnav{display:none!important}}
-  @media (max-width:400px){.bar .btn .bl{display:none}.bar .btn::after{content:"Call"}}
+  @media (max-width:400px){.bar .btn .bl{display:none}.bar .btn::after{content:"Teardown"}}
 
   /* ===== buttons ===== */
   .btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:18px;height:54px;padding:0 26px 0 30px;border-radius:2px;cursor:pointer;
@@ -579,30 +589,34 @@
       <details class="dd">
         <summary>Services</summary>
         <div class="dd-menu">
-          <a href="/services"><b>All services</b><span>What we build, test and monitor</span></a>
-          <a href="/services#build"><b>Build</b><span>Operations automation and AI support agents</span></a>
-          <a href="/services#test"><b>Test</b><span>Prove your AI agent works before launch</span></a>
-          <a href="/services#monitor"><b>Monitor</b><span>Daily checks, fixes and monthly reports</span></a>
-          <a href="/services#health"><b>AI agent health check</b><span>Audit and tune an existing setup</span></a>
+          <a href="/services"><b>All services</b><span>Rescue, evaluation, readiness and cost</span></a>
+          <a href="/ai-agent-rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+          <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+          <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+          <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
         </div>
       </details>
+      <a href="/teardowns">Teardowns</a>
+      <a href="/checklist">Checklist</a>
       <a href="/case-studies">Case studies</a>
       <a href="/#pricing">Pricing</a>
       <a href="/#about">About</a>
     </nav>
     <div class="bar-actions">
-      <a class="btn" href="/#contact"><span class="bl">Book a call</span></a>
+      <a class="btn" href="/#contact"><span class="bl">Free teardown</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
     <div class="wrap">
       <p class="cap">Services</p>
-      <a href="/services#build"><b>Build</b><span>Operations automation and AI support agents</span></a>
-      <a href="/services#test"><b>Test</b><span>Prove your AI agent works before launch</span></a>
-      <a href="/services#monitor"><b>Monitor</b><span>Daily checks, fixes and monthly reports</span></a>
-      <a href="/services#health"><b>AI agent health check</b><span>Audit and tune an existing setup</span></a>
+      <a href="/ai-agent-rescue"><b>Rescue and monitoring</b><span>Fix failing AI and watch it live</span></a>
+      <a href="/ai-evaluation-qa"><b>AI evaluation and QA</b><span>Test AI before every change</span></a>
+      <a href="/ai-compliance-readiness"><b>Compliance readiness</b><span>Prepare systems for auditors</span></a>
+      <a href="/ai-cost-optimization"><b>Cost optimization</b><span>Cut API spend, keep answer quality</span></a>
       <div class="mnav-links">
+        <a href="/teardowns">Teardowns</a>
+        <a href="/checklist">Checklist</a>
         <a href="/case-studies">Case studies</a>
         <a href="/#pricing">Pricing</a>
         <a href="/#about">About</a>
@@ -664,8 +678,8 @@
   <section class="close-cta light-sec">
     <div class="wrap">
       <div class="two reveal">
-        <h2>Not sure which you need? <span>Tell us what you still check by hand.</span></h2>
-        <div><a class="btn dark" href="/#contact">Book a free 30-minute call <span class="ar" aria-hidden="true"></span></a></div>
+        <h2>Not sure which you need? <span>Send one broken workflow, or book a call.</span></h2>
+        <div><a class="btn dark" href="/#contact">Free 5-minute Loom teardown <span class="ar" aria-hidden="true"></span></a></div>
       </div>
     </div>
   </section>
@@ -676,13 +690,13 @@
     <div class="foot">
       <div>
         <a class="logo" href="/" aria-label="WGY Labs home"><span class="lw">wgy<span> labs</span></span><svg viewBox="0 0 250 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6Q125 34 244 6" fill="none" stroke-width="8" stroke-linecap="round"/></svg></a>
-        <p>Operations automation for Shopify brands. We’ve got your back.</p>
+        <p>AI evaluation, reliability, cost and technical readiness. We’ve got your back.</p>
       </div>
-      <div><h4 class="cap">Services</h4><ul><li><a href="/services#build">Build</a></li><li><a href="/services#test">Test</a></li><li><a href="/services#monitor">Monitor</a></li><li><a href="/#pricing">Pricing</a></li></ul></div>
-      <div><h4 class="cap">Company</h4><ul><li><a href="/#about">About</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/#process">Process</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
-      <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="/#contact">Book a call</a></li></ul></div>
+      <div><h4 class="cap">Services</h4><ul><li><a href="/ai-agent-rescue">Rescue</a></li><li><a href="/ai-evaluation-qa">Evaluation</a></li><li><a href="/ai-compliance-readiness">Readiness</a></li><li><a href="/ai-cost-optimization">Cost</a></li></ul></div>
+      <div><h4 class="cap">Company</h4><ul><li><a href="/teardowns">Teardowns</a></li><li><a href="/checklist">Checklist</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/#about">About</a></li></ul></div>
+      <div><h4 class="cap">Contact</h4><ul><li><a href="mailto:hello@wgylabs.com">hello@wgylabs.com</a></li><li><a href="/#contact">Free teardown</a></li><li><a href="https://www.linkedin.com/in/kat-fedorova/" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/KatyaFedorova" rel="noopener noreferrer">GitHub</a></li></ul></div>
     </div>
-    <div class="legal"><span>© 2026 WGY Labs</span><span>Working with clients worldwide</span></div>
+    <div class="legal"><span>© 2026 WGY Labs</span><span>Working with clients worldwide</span><span>We use Microsoft Clarity to understand how the site is used.</span></div>
   </div>
 </footer>
 <script>
@@ -692,6 +706,8 @@
     function upd(){
       var y=72,isLight=false;
       light.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)isLight=true;});
+      var foot=document.querySelector('footer');
+      if(foot){var fr=foot.getBoundingClientRect();if(fr.top<=y&&fr.bottom>y)isLight=false;}
       h.classList.toggle('light',isLight);
       h.classList.toggle('solid',!isLight&&scrollY>40);
       if(meta)meta.content=isLight?'#FFFFFF':'#0A0A0B';
